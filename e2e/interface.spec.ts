@@ -66,3 +66,18 @@ for (const [width, height] of [[390, 844], [844, 390], [1280, 800]] as const)
     }
     expect(places.size).toBe(1);
   });
+
+for (const [width, height] of [[320, 640], [390, 844], [1104, 621], [1280, 800]] as const)
+  test(`every film name fits in its tile at ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await openPhoto(page, await makePhoto(page, 300, 200));
+    await expect(page.locator('#films [data-film]')).toHaveCount(26);
+    for (const tab of await page.locator('#styles button').all()) {
+      await tab.click();
+      const outside = await page.locator('#films button').evaluateAll((tiles) =>
+        tiles.filter((tile) => tile.querySelector('span')!.getBoundingClientRect().bottom > tile.getBoundingClientRect().bottom).map((tile) => tile.textContent),
+      );
+      expect(outside, (await tab.textContent())!).toEqual([]);
+    }
+  });
