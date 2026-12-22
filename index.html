@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121211" />
+    <meta name="description" content="Crop a photo, give it a film look and make the file smaller. Your photo stays on your device." />
+    <title>Photo editor</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <input id="photo-input" type="file" accept="image/*,.heic,.heif" hidden />
+    <input id="cube-input" type="file" accept=".cube" hidden />
+
+    <main id="empty">
+      <div id="rolls" aria-hidden="true"></div>
+      <div>
+        <h1>Drop a photo here</h1>
+        <p>Or paste one. It stays on your device.</p>
+      </div>
+      <button type="button" class="primary" data-open>Choose photo</button>
+    </main>
+
+    <div id="editor" hidden>
+      <header>
+        <button type="button" data-open><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3M12 15.5V4M7.5 8.5L12 4l4.5 4.5"/></svg>Open</button>
+        <p id="name"></p>
+        <button type="button" id="compare" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 2.5v19"/><path d="M12 5h6.5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H12z" fill="currentColor" stroke="none"/></svg>Compare</button>
+      </header>
+      <main id="stage">
+        <div id="frame">
+          <canvas id="canvas" role="img" aria-label="Your photo with the current edits"></canvas>
+          <div id="crop" role="group" aria-label="Crop" hidden></div>
+        </div>
+      </main>
+      <section id="controls" aria-label="Controls">
+        <nav class="segments" aria-label="Tools">
+          <button type="button" data-mode="crop">Crop</button>
+          <button type="button" data-mode="adjust">Adjust</button>
+          <button type="button" data-mode="look">Look</button>
+          <button type="button" data-mode="export">Export</button>
+        </nav>
+        <div class="panel" data-panel="crop" hidden>
+          <div id="shapes" role="group" aria-label="Shape">
+            <button type="button" data-ratio="free">Free</button>
+            <button type="button" data-ratio="1:1">1:1</button>
+            <button type="button" data-ratio="4:5">4:5</button>
+            <button type="button" data-ratio="3:2">3:2</button>
+            <button type="button" data-ratio="16:9">16:9</button>
+          </div>
+          <div class="sliders">
+            <label><span>Straighten <span class="value"></span></span><input type="range" class="centred" id="angle" min="-15" max="15" step="0.5" /></label>
+          </div>
+          <div class="actions">
+            <button type="button" class="soft" id="rotate"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.4M20 4v5.4h-5.4"/></svg>Rotate 90°</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="panel" data-panel="adjust" hidden>
+          <div class="sliders" id="adjustments">
+            <div class="group" role="group" aria-labelledby="group-light">
+              <h2 id="group-light">Light</h2>
+              <label><span>Brightness <span class="value"></span></span><input type="range" class="centred" id="brightness" min="-100" max="100" /></label>
+              <label><span>Contrast <span class="value"></span></span><input type="range" class="centred" id="contrast" min="-100" max="100" /></label>
+              <label><span>Highlights <span class="value"></span></span><input type="range" class="centred" id="highlights" min="-100" max="100" /></label>
+              <label><span>Midtones <span class="value"></span></span><input type="range" class="centred" id="midtones" min="-100" max="100" /></label>
+              <label><span>Shadows <span class="value"></span></span><input type="range" class="centred" id="shadows" min="-100" max="100" /></label>
+            </div>
+            <div class="group" role="group" aria-labelledby="group-colour">
+              <h2 id="group-colour">Colour</h2>
+              <label><span>Warmth <span class="value"></span></span><input type="range" class="centred" id="warmth" min="-100" max="100" /></label>
+              <label><span>Tint <span class="value"></span></span><input type="range" class="centred" id="tint" min="-100" max="100" /></label>
+              <label><span>Saturation <span class="value"></span></span><input type="range" class="centred" id="saturation" min="-100" max="100" /></label>
+            </div>
+            <div class="group" role="group" aria-labelledby="group-edges">
+              <h2 id="group-edges">Edges</h2>
+              <label><span>Vignette <span class="value"></span></span><input type="range" class="centred" id="vignette" min="-100" max="100" /></label>
+              <label><span>Edge blur <span class="value"></span></span><input type="range" id="blur" min="0" max="100" /></label>
+            </div>
+            <button type="button" id="reset-adjust">Reset</button>
+          </div>
+        </div>
+        <div class="panel" data-panel="look">
+          <div class="row" id="styles" role="group" aria-label="Film styles"></div>
+          <div class="row" id="films" role="group" aria-label="Films"></div>
+          <div id="film-options">
+            <p id="film-name"></p>
+            <button type="button" id="favourite" aria-label="Favourite" title="Favourite" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.900.8-4.3 4.1 1 5.900-5.2-2.800-5.2 2.800 1-5.900-4.3-4.1 5.900-.8z"/></svg>
+            </button>
+          </div>
+          <div class="sliders" id="look-sliders">
+            <label><span>Strength <span class="value"></span></span><input type="range" id="strength" min="0" max="100" /></label>
+            <label><span>Grain <span class="value"></span></span><input type="range" id="grain" min="0" max="100" /></label>
+            <label><span>Halation <span class="value"></span></span><input type="range" id="halation" min="0" max="100" /></label>
+          </div>
+          <div class="row" id="variants" role="group" aria-label="Variants"></div>
+        </div>
+        <div class="panel" data-panel="export" hidden>
+          <div class="segments" role="group" aria-label="File type">
+            <button type="button" data-format="jpeg">JPEG</button>
+            <button type="button" data-format="webp">WebP</button>
+          </div>
+          <div class="sliders">
+            <label><span>Quality <span class="value"></span></span><input type="range" id="quality" min="30" max="100" /></label>
+            <label><span>Longest side <span class="value"></span></span><input type="range" id="side" step="10" /></label>
+          </div>
+          <div id="finish">
+            <p id="result"><span id="size"></span><span id="dimensions"></span></p>
+            <button type="button" class="primary" id="save">Save photo</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

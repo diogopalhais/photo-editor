@@ -1,0 +1,2576 @@
+{
+ "size": 13,
+ "styles": [
+  {
+   "id": "negative",
+   "name": "Negative",
+   "films": [
+    {
+     "id": "agfa_ultra_color_100",
+     "name": "Ultra Color 100",
+     "brand": "Agfa",
+     "mono": false,
+     "grain": 15,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "agfa_ultra_color_100",
+       "label": "Normal",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "id": "agfa_vista_200",
+     "name": "Vista 200",
+     "brand": "Agfa",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "agfa_vista_200",
+       "label": "Normal",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "id": "fuji_160c",
+     "name": "160C",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_160c_-",
+       "label": "−",
+       "index": 19
+      },
+      {
+       "id": "fuji_160c",
+       "label": "Normal",
+       "index": 20
+      },
+      {
+       "id": "fuji_160c_+",
+       "label": "+",
+       "index": 21
+      },
+      {
+       "id": "fuji_160c_++",
+       "label": "+ +",
+       "index": 22
+      }
+     ]
+    },
+    {
+     "id": "fuji_400h",
+     "name": "400H",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_400h_-",
+       "label": "−",
+       "index": 23
+      },
+      {
+       "id": "fuji_400h",
+       "label": "Normal",
+       "index": 24
+      },
+      {
+       "id": "fuji_400h_+",
+       "label": "+",
+       "index": 25
+      },
+      {
+       "id": "fuji_400h_++",
+       "label": "+ +",
+       "index": 26
+      }
+     ]
+    },
+    {
+     "id": "fuji_800z",
+     "name": "800Z",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 50,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_800z_-",
+       "label": "−",
+       "index": 27
+      },
+      {
+       "id": "fuji_800z",
+       "label": "Normal",
+       "index": 28
+      },
+      {
+       "id": "fuji_800z_+",
+       "label": "+",
+       "index": 29
+      },
+      {
+       "id": "fuji_800z_++",
+       "label": "+ +",
+       "index": 30
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_100",
+     "name": "Superia 100",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_100_-",
+       "label": "−",
+       "index": 44
+      },
+      {
+       "id": "fuji_superia_100",
+       "label": "Normal",
+       "index": 45
+      },
+      {
+       "id": "fuji_superia_100_+",
+       "label": "+",
+       "index": 46
+      },
+      {
+       "id": "fuji_superia_100_++",
+       "label": "+ +",
+       "index": 47
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_200",
+     "name": "Superia 200",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_200",
+       "label": "Normal",
+       "index": 2
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_400",
+     "name": "Superia 400",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_400_-",
+       "label": "−",
+       "index": 52
+      },
+      {
+       "id": "fuji_superia_400",
+       "label": "Normal",
+       "index": 53
+      },
+      {
+       "id": "fuji_superia_400_+",
+       "label": "+",
+       "index": 54
+      },
+      {
+       "id": "fuji_superia_400_++",
+       "label": "+ +",
+       "index": 55
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_800",
+     "name": "Superia 800",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 50,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_800_-",
+       "label": "−",
+       "index": 56
+      },
+      {
+       "id": "fuji_superia_800",
+       "label": "Normal",
+       "index": 57
+      },
+      {
+       "id": "fuji_superia_800_+",
+       "label": "+",
+       "index": 58
+      },
+      {
+       "id": "fuji_superia_800_++",
+       "label": "+ +",
+       "index": 59
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_1600",
+     "name": "Superia 1600",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 65,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_1600_-",
+       "label": "−",
+       "index": 48
+      },
+      {
+       "id": "fuji_superia_1600",
+       "label": "Normal",
+       "index": 49
+      },
+      {
+       "id": "fuji_superia_1600_+",
+       "label": "+",
+       "index": 50
+      },
+      {
+       "id": "fuji_superia_1600_++",
+       "label": "+ +",
+       "index": 51
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_hg_1600",
+     "name": "Superia HG 1600",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 65,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_hg_1600",
+       "label": "Normal",
+       "index": 3
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_reala_100",
+     "name": "Superia Reala 100",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_reala_100",
+       "label": "Normal",
+       "index": 4
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_x-tra_800",
+     "name": "Superia X-Tra 800",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 50,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "fuji_superia_x-tra_800",
+       "label": "Normal",
+       "index": 5
+      }
+     ]
+    },
+    {
+     "id": "kodak_ektar_100",
+     "name": "Ektar 100",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 15,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_ektar_100",
+       "label": "Normal",
+       "index": 6
+      }
+     ]
+    },
+    {
+     "id": "kodak_elite_100_xpro",
+     "name": "Elite 100 X-Pro",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 15,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_elite_100_xpro",
+       "label": "Normal",
+       "index": 7
+      }
+     ]
+    },
+    {
+     "id": "kodak_elite_color_200",
+     "name": "Elite Color 200",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_elite_color_200",
+       "label": "Normal",
+       "index": 8
+      }
+     ]
+    },
+    {
+     "id": "kodak_elite_color_400",
+     "name": "Elite Color 400",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_elite_color_400",
+       "label": "Normal",
+       "index": 9
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_160",
+     "name": "Portra 160",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_160_-",
+       "label": "−",
+       "index": 31
+      },
+      {
+       "id": "kodak_portra_160",
+       "label": "Normal",
+       "index": 32
+      },
+      {
+       "id": "kodak_portra_160_+",
+       "label": "+",
+       "index": 33
+      },
+      {
+       "id": "kodak_portra_160_++",
+       "label": "+ +",
+       "index": 34
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_160_nc",
+     "name": "Portra 160 NC",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_160_nc_-",
+       "label": "−",
+       "index": 10
+      },
+      {
+       "id": "kodak_portra_160_nc",
+       "label": "Normal",
+       "index": 11
+      },
+      {
+       "id": "kodak_portra_160_nc_+",
+       "label": "+",
+       "index": 12
+      },
+      {
+       "id": "kodak_portra_160_nc_++",
+       "label": "+ +",
+       "index": 13
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_160_vc",
+     "name": "Portra 160 VC",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 30,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_160_vc_-",
+       "label": "−",
+       "index": 14
+      },
+      {
+       "id": "kodak_portra_160_vc",
+       "label": "Normal",
+       "index": 15
+      },
+      {
+       "id": "kodak_portra_160_vc_+",
+       "label": "+",
+       "index": 16
+      },
+      {
+       "id": "kodak_portra_160_vc_++",
+       "label": "+ +",
+       "index": 17
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_400",
+     "name": "Portra 400",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_400_-",
+       "label": "−",
+       "index": 35
+      },
+      {
+       "id": "kodak_portra_400",
+       "label": "Normal",
+       "index": 36
+      },
+      {
+       "id": "kodak_portra_400_+",
+       "label": "+",
+       "index": 37
+      },
+      {
+       "id": "kodak_portra_400_++",
+       "label": "+ +",
+       "index": 38
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_400_nc",
+     "name": "Portra 400 NC",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_400_nc_-",
+       "label": "−",
+       "index": 60
+      },
+      {
+       "id": "kodak_portra_400_nc",
+       "label": "Normal",
+       "index": 61
+      },
+      {
+       "id": "kodak_portra_400_nc_+",
+       "label": "+",
+       "index": 62
+      },
+      {
+       "id": "kodak_portra_400_nc_++",
+       "label": "+ +",
+       "index": 63
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_400_uc",
+     "name": "Portra 400 UC",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_400_uc_-",
+       "label": "−",
+       "index": 64
+      },
+      {
+       "id": "kodak_portra_400_uc",
+       "label": "Normal",
+       "index": 65
+      },
+      {
+       "id": "kodak_portra_400_uc_+",
+       "label": "+",
+       "index": 66
+      },
+      {
+       "id": "kodak_portra_400_uc_++",
+       "label": "+ +",
+       "index": 67
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_400_vc",
+     "name": "Portra 400 VC",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 40,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_400_vc_-",
+       "label": "−",
+       "index": 68
+      },
+      {
+       "id": "kodak_portra_400_vc",
+       "label": "Normal",
+       "index": 69
+      },
+      {
+       "id": "kodak_portra_400_vc_+",
+       "label": "+",
+       "index": 70
+      },
+      {
+       "id": "kodak_portra_400_vc_++",
+       "label": "+ +",
+       "index": 71
+      }
+     ]
+    },
+    {
+     "id": "kodak_portra_800",
+     "name": "Portra 800",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 50,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "kodak_portra_800_-",
+       "label": "−",
+       "index": 39
+      },
+      {
+       "id": "kodak_portra_800",
+       "label": "Normal",
+       "index": 40
+      },
+      {
+       "id": "kodak_portra_800_+",
+       "label": "+",
+       "index": 41
+      },
+      {
+       "id": "kodak_portra_800_++",
+       "label": "+ +",
+       "index": 42
+      },
+      {
+       "id": "kodak_portra_800_hc",
+       "label": "High contrast",
+       "index": 43
+      }
+     ]
+    },
+    {
+     "id": "lomography_redscale_100",
+     "name": "Redscale 100",
+     "brand": "Lomography",
+     "mono": false,
+     "grain": 15,
+     "halation": 25,
+     "variants": [
+      {
+       "id": "lomography_redscale_100",
+       "label": "Normal",
+       "index": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide",
+   "name": "Slide",
+   "films": [
+    {
+     "id": "agfa_precisa_100",
+     "name": "Precisa 100",
+     "brand": "Agfa",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "agfa_precisa_100",
+       "label": "Normal",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "id": "fuji_astia_100",
+     "name": "Astia 100",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_astia_100_generic",
+       "label": "Generic",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "id": "fuji_astia_100f",
+     "name": "Astia 100F",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_astia_100f",
+       "label": "Normal",
+       "index": 2
+      }
+     ]
+    },
+    {
+     "id": "fuji_provia_100",
+     "name": "Provia 100",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_provia_100_generic",
+       "label": "Generic",
+       "index": 3
+      }
+     ]
+    },
+    {
+     "id": "fuji_provia_100f",
+     "name": "Provia 100F",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_provia_100f",
+       "label": "Normal",
+       "index": 4
+      }
+     ]
+    },
+    {
+     "id": "fuji_provia_400f",
+     "name": "Provia 400F",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 40,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_provia_400f",
+       "label": "Normal",
+       "index": 5
+      }
+     ]
+    },
+    {
+     "id": "fuji_provia_400x",
+     "name": "Provia 400X",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 40,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_provia_400x",
+       "label": "Normal",
+       "index": 6
+      }
+     ]
+    },
+    {
+     "id": "fuji_sensia_100",
+     "name": "Sensia 100",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_sensia_100",
+       "label": "Normal",
+       "index": 7
+      }
+     ]
+    },
+    {
+     "id": "fuji_superia_200_xpro",
+     "name": "Superia 200 X-Pro",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 30,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_superia_200_xpro",
+       "label": "Normal",
+       "index": 8
+      }
+     ]
+    },
+    {
+     "id": "fuji_velvia_50",
+     "name": "Velvia 50",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 10,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_velvia_50",
+       "label": "Normal",
+       "index": 10
+      }
+     ]
+    },
+    {
+     "id": "fuji_velvia_100",
+     "name": "Velvia 100",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "fuji_velvia_100_generic",
+       "label": "Generic",
+       "index": 9
+      }
+     ]
+    },
+    {
+     "id": "kodak_ektachrome_100_vs",
+     "name": "Ektachrome 100 VS",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_ektachrome_100_vs",
+       "label": "Normal",
+       "index": 12
+      },
+      {
+       "id": "kodak_ektachrome_100_vs_generic",
+       "label": "Generic",
+       "index": 13
+      }
+     ]
+    },
+    {
+     "id": "kodak_e-100_gx_ektachrome_100",
+     "name": "Ektachrome E100GX",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_e-100_gx_ektachrome_100",
+       "label": "Normal",
+       "index": 11
+      }
+     ]
+    },
+    {
+     "id": "kodak_elite_chrome_200",
+     "name": "Elite Chrome 200",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 30,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_elite_chrome_200",
+       "label": "Normal",
+       "index": 14
+      }
+     ]
+    },
+    {
+     "id": "kodak_elite_chrome_400",
+     "name": "Elite Chrome 400",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 40,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_elite_chrome_400",
+       "label": "Normal",
+       "index": 15
+      }
+     ]
+    },
+    {
+     "id": "kodak_elite_extracolor_100",
+     "name": "Extracolor 100",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 15,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_elite_extracolor_100",
+       "label": "Normal",
+       "index": 16
+      }
+     ]
+    },
+    {
+     "id": "kodak_kodachrome_25",
+     "name": "Kodachrome 25",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 10,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_kodachrome_25",
+       "label": "Normal",
+       "index": 18
+      }
+     ]
+    },
+    {
+     "id": "kodak_kodachrome_64",
+     "name": "Kodachrome 64",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 10,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_kodachrome_64",
+       "label": "Normal",
+       "index": 19
+      },
+      {
+       "id": "kodak_kodachrome_64_generic",
+       "label": "Generic",
+       "index": 20
+      }
+     ]
+    },
+    {
+     "id": "kodak_kodachrome_200",
+     "name": "Kodachrome 200",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 30,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "kodak_kodachrome_200",
+       "label": "Normal",
+       "index": 17
+      }
+     ]
+    },
+    {
+     "id": "lomography_x-pro_slide_200",
+     "name": "X-Pro Slide 200",
+     "brand": "Lomography",
+     "mono": false,
+     "grain": 30,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "lomography_x-pro_slide_200",
+       "label": "Normal",
+       "index": 21
+      }
+     ]
+    },
+    {
+     "id": "polaroid_polachrome",
+     "name": "Polachrome",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 30,
+     "halation": 10,
+     "variants": [
+      {
+       "id": "polaroid_polachrome",
+       "label": "Normal",
+       "index": 22
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bw",
+   "name": "Black & white",
+   "films": [
+    {
+     "id": "agfa_apx_25",
+     "name": "APX 25",
+     "brand": "Agfa",
+     "mono": true,
+     "grain": 25,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "agfa_apx_25",
+       "label": "Normal",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "id": "agfa_apx_100",
+     "name": "APX 100",
+     "brand": "Agfa",
+     "mono": true,
+     "grain": 30,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "agfa_apx_100",
+       "label": "Normal",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "id": "fuji_neopan_1600",
+     "name": "Neopan 1600",
+     "brand": "Fuji",
+     "mono": true,
+     "grain": 70,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "fuji_neopan_1600_-",
+       "label": "−",
+       "index": 2
+      },
+      {
+       "id": "fuji_neopan_1600",
+       "label": "Normal",
+       "index": 3
+      },
+      {
+       "id": "fuji_neopan_1600_+",
+       "label": "+",
+       "index": 4
+      },
+      {
+       "id": "fuji_neopan_1600_++",
+       "label": "+ +",
+       "index": 5
+      }
+     ]
+    },
+    {
+     "id": "fuji_neopan_acros_100",
+     "name": "Neopan Acros 100",
+     "brand": "Fuji",
+     "mono": true,
+     "grain": 30,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "fuji_neopan_acros_100",
+       "label": "Normal",
+       "index": 6
+      }
+     ]
+    },
+    {
+     "id": "ilford_delta_100",
+     "name": "Delta 100",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 30,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_delta_100",
+       "label": "Normal",
+       "index": 7
+      }
+     ]
+    },
+    {
+     "id": "ilford_delta_400",
+     "name": "Delta 400",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 55,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_delta_400",
+       "label": "Normal",
+       "index": 12
+      }
+     ]
+    },
+    {
+     "id": "ilford_delta_3200",
+     "name": "Delta 3200",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 70,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_delta_3200_-",
+       "label": "−",
+       "index": 8
+      },
+      {
+       "id": "ilford_delta_3200",
+       "label": "Normal",
+       "index": 9
+      },
+      {
+       "id": "ilford_delta_3200_+",
+       "label": "+",
+       "index": 10
+      },
+      {
+       "id": "ilford_delta_3200_++",
+       "label": "+ +",
+       "index": 11
+      }
+     ]
+    },
+    {
+     "id": "ilford_fp_4_plus_125",
+     "name": "FP4 Plus 125",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 45,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_fp_4_plus_125",
+       "label": "Normal",
+       "index": 13
+      }
+     ]
+    },
+    {
+     "id": "ilford_hp_5",
+     "name": "HP5",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 45,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_hp_5_-",
+       "label": "−",
+       "index": 35
+      },
+      {
+       "id": "ilford_hp_5",
+       "label": "Normal",
+       "index": 36
+      },
+      {
+       "id": "ilford_hp_5_+",
+       "label": "+",
+       "index": 37
+      },
+      {
+       "id": "ilford_hp_5_++",
+       "label": "+ +",
+       "index": 38
+      }
+     ]
+    },
+    {
+     "id": "ilford_hp_5_plus_400",
+     "name": "HP5 Plus 400",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 55,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_hp_5_plus_400",
+       "label": "Normal",
+       "index": 14
+      }
+     ]
+    },
+    {
+     "id": "ilford_hps_800",
+     "name": "HPS 800",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 65,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_hps_800",
+       "label": "Normal",
+       "index": 15
+      }
+     ]
+    },
+    {
+     "id": "ilford_pan_f_plus_50",
+     "name": "Pan F Plus 50",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 25,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_pan_f_plus_50",
+       "label": "Normal",
+       "index": 16
+      }
+     ]
+    },
+    {
+     "id": "ilford_xp_2",
+     "name": "XP2",
+     "brand": "Ilford",
+     "mono": true,
+     "grain": 45,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "ilford_xp_2",
+       "label": "Normal",
+       "index": 17
+      }
+     ]
+    },
+    {
+     "id": "kodak_bw_400_cn",
+     "name": "BW 400 CN",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 55,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_bw_400_cn",
+       "label": "Normal",
+       "index": 18
+      }
+     ]
+    },
+    {
+     "id": "kodak_hie_hs_infra",
+     "name": "HIE Infrared",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 45,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_hie_hs_infra",
+       "label": "Normal",
+       "index": 19
+      }
+     ]
+    },
+    {
+     "id": "kodak_t-max_100",
+     "name": "T-Max 100",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 30,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_t-max_100",
+       "label": "Normal",
+       "index": 20
+      }
+     ]
+    },
+    {
+     "id": "kodak_t-max_400",
+     "name": "T-Max 400",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 55,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_t-max_400",
+       "label": "Normal",
+       "index": 22
+      }
+     ]
+    },
+    {
+     "id": "kodak_t-max_3200",
+     "name": "T-Max 3200",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 70,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_t-max_3200",
+       "label": "Normal",
+       "index": 21
+      }
+     ]
+    },
+    {
+     "id": "kodak_tmax_3200",
+     "name": "TMAX 3200",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 70,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_tmax_3200_-",
+       "label": "−",
+       "index": 39
+      },
+      {
+       "id": "kodak_tmax_3200",
+       "label": "Normal",
+       "index": 40
+      },
+      {
+       "id": "kodak_tmax_3200_+",
+       "label": "+",
+       "index": 41
+      },
+      {
+       "id": "kodak_tmax_3200_++",
+       "label": "+ +",
+       "index": 42
+      },
+      {
+       "id": "kodak_tmax_3200_alt",
+       "label": "Alternative",
+       "index": 43
+      }
+     ]
+    },
+    {
+     "id": "kodak_tri-x_400",
+     "name": "Tri-X 400",
+     "brand": "Kodak",
+     "mono": true,
+     "grain": 55,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "kodak_tri-x_400_-",
+       "label": "−",
+       "index": 23
+      },
+      {
+       "id": "kodak_tri-x_400",
+       "label": "Normal",
+       "index": 24
+      },
+      {
+       "id": "kodak_tri-x_400_+",
+       "label": "+",
+       "index": 25
+      },
+      {
+       "id": "kodak_tri-x_400_++",
+       "label": "+ +",
+       "index": 26
+      },
+      {
+       "id": "kodak_tri-x_400_alt",
+       "label": "Alternative",
+       "index": 27
+      }
+     ]
+    },
+    {
+     "id": "polaroid_664",
+     "name": "664",
+     "brand": "Polaroid",
+     "mono": true,
+     "grain": 65,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "polaroid_664",
+       "label": "Normal",
+       "index": 28
+      }
+     ]
+    },
+    {
+     "id": "polaroid_667",
+     "name": "667",
+     "brand": "Polaroid",
+     "mono": true,
+     "grain": 65,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "polaroid_667",
+       "label": "Normal",
+       "index": 29
+      }
+     ]
+    },
+    {
+     "id": "polaroid_672",
+     "name": "672",
+     "brand": "Polaroid",
+     "mono": true,
+     "grain": 65,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "polaroid_672",
+       "label": "Normal",
+       "index": 30
+      }
+     ]
+    },
+    {
+     "id": "rollei_ir_400",
+     "name": "IR 400",
+     "brand": "Rollei",
+     "mono": true,
+     "grain": 55,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "rollei_ir_400",
+       "label": "Normal",
+       "index": 31
+      }
+     ]
+    },
+    {
+     "id": "rollei_ortho_25",
+     "name": "Ortho 25",
+     "brand": "Rollei",
+     "mono": true,
+     "grain": 25,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "rollei_ortho_25",
+       "label": "Normal",
+       "index": 32
+      }
+     ]
+    },
+    {
+     "id": "rollei_retro_80s",
+     "name": "Retro 80S",
+     "brand": "Rollei",
+     "mono": true,
+     "grain": 30,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "rollei_retro_80s",
+       "label": "Normal",
+       "index": 34
+      }
+     ]
+    },
+    {
+     "id": "rollei_retro_100_tonal",
+     "name": "Retro 100 Tonal",
+     "brand": "Rollei",
+     "mono": true,
+     "grain": 30,
+     "halation": 20,
+     "variants": [
+      {
+       "id": "rollei_retro_100_tonal",
+       "label": "Normal",
+       "index": 33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instant",
+   "name": "Instant",
+   "films": [
+    {
+     "id": "fuji_fp-100c",
+     "name": "FP-100C",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "fuji_fp-100c_--",
+       "label": "− −",
+       "index": 0
+      },
+      {
+       "id": "fuji_fp-100c_-",
+       "label": "−",
+       "index": 1
+      },
+      {
+       "id": "fuji_fp-100c",
+       "label": "Normal",
+       "index": 2
+      },
+      {
+       "id": "fuji_fp-100c_+",
+       "label": "+",
+       "index": 3
+      },
+      {
+       "id": "fuji_fp-100c_++",
+       "label": "+ +",
+       "index": 4
+      },
+      {
+       "id": "fuji_fp-100c_+++",
+       "label": "+ + +",
+       "index": 5
+      },
+      {
+       "id": "fuji_fp-100c_alt",
+       "label": "Alternative",
+       "index": 6
+      },
+      {
+       "id": "fuji_fp-100c_++_alt",
+       "label": "+ + alternative",
+       "index": 7
+      },
+      {
+       "id": "fuji_fp-100c_generic",
+       "label": "Generic",
+       "index": 8
+      }
+     ]
+    },
+    {
+     "id": "fuji_fp-100c_cool",
+     "name": "FP-100C Cool",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "fuji_fp-100c_cool_--",
+       "label": "− −",
+       "index": 74
+      },
+      {
+       "id": "fuji_fp-100c_cool_-",
+       "label": "−",
+       "index": 75
+      },
+      {
+       "id": "fuji_fp-100c_cool",
+       "label": "Normal",
+       "index": 76
+      },
+      {
+       "id": "fuji_fp-100c_cool_+",
+       "label": "+",
+       "index": 77
+      },
+      {
+       "id": "fuji_fp-100c_cool_++",
+       "label": "+ +",
+       "index": 78
+      }
+     ]
+    },
+    {
+     "id": "fuji_fp-100c_negative",
+     "name": "FP-100C Negative",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "fuji_fp-100c_negative_--",
+       "label": "− −",
+       "index": 79
+      },
+      {
+       "id": "fuji_fp-100c_negative_-",
+       "label": "−",
+       "index": 80
+      },
+      {
+       "id": "fuji_fp-100c_negative",
+       "label": "Normal",
+       "index": 81
+      },
+      {
+       "id": "fuji_fp-100c_negative_+",
+       "label": "+",
+       "index": 82
+      },
+      {
+       "id": "fuji_fp-100c_negative_++",
+       "label": "+ +",
+       "index": 83
+      },
+      {
+       "id": "fuji_fp-100c_negative_+++",
+       "label": "+ + +",
+       "index": 84
+      },
+      {
+       "id": "fuji_fp-100c_negative_++_alt",
+       "label": "+ + alternative",
+       "index": 85
+      }
+     ]
+    },
+    {
+     "id": "fuji_fp-3000b",
+     "name": "FP-3000B",
+     "brand": "Fuji",
+     "mono": true,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "fuji_fp-3000b_--",
+       "label": "− −",
+       "index": 86
+      },
+      {
+       "id": "fuji_fp-3000b_-",
+       "label": "−",
+       "index": 87
+      },
+      {
+       "id": "fuji_fp-3000b",
+       "label": "Normal",
+       "index": 88
+      },
+      {
+       "id": "fuji_fp-3000b_+",
+       "label": "+",
+       "index": 89
+      },
+      {
+       "id": "fuji_fp-3000b_++",
+       "label": "+ +",
+       "index": 90
+      },
+      {
+       "id": "fuji_fp-3000b_+++",
+       "label": "+ + +",
+       "index": 91
+      },
+      {
+       "id": "fuji_fp-3000b_hc",
+       "label": "High contrast",
+       "index": 92
+      }
+     ]
+    },
+    {
+     "id": "fuji_fp-3000b_negative",
+     "name": "FP-3000B Negative",
+     "brand": "Fuji",
+     "mono": true,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "fuji_fp-3000b_negative_--",
+       "label": "− −",
+       "index": 93
+      },
+      {
+       "id": "fuji_fp-3000b_negative_-",
+       "label": "−",
+       "index": 94
+      },
+      {
+       "id": "fuji_fp-3000b_negative",
+       "label": "Normal",
+       "index": 95
+      },
+      {
+       "id": "fuji_fp-3000b_negative_+",
+       "label": "+",
+       "index": 96
+      },
+      {
+       "id": "fuji_fp-3000b_negative_++",
+       "label": "+ +",
+       "index": 97
+      },
+      {
+       "id": "fuji_fp-3000b_negative_+++",
+       "label": "+ + +",
+       "index": 98
+      },
+      {
+       "id": "fuji_fp-3000b_negative_early",
+       "label": "Early",
+       "index": 99
+      }
+     ]
+    },
+    {
+     "id": "polaroid_665",
+     "name": "665",
+     "brand": "Polaroid",
+     "mono": true,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_665_--",
+       "label": "− −",
+       "index": 100
+      },
+      {
+       "id": "polaroid_665_-",
+       "label": "−",
+       "index": 101
+      },
+      {
+       "id": "polaroid_665",
+       "label": "Normal",
+       "index": 102
+      },
+      {
+       "id": "polaroid_665_+",
+       "label": "+",
+       "index": 103
+      },
+      {
+       "id": "polaroid_665_++",
+       "label": "+ +",
+       "index": 104
+      }
+     ]
+    },
+    {
+     "id": "polaroid_665_negative",
+     "name": "665 Negative",
+     "brand": "Polaroid",
+     "mono": true,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_665_negative_-",
+       "label": "−",
+       "index": 105
+      },
+      {
+       "id": "polaroid_665_negative",
+       "label": "Normal",
+       "index": 106
+      },
+      {
+       "id": "polaroid_665_negative_+",
+       "label": "+",
+       "index": 107
+      },
+      {
+       "id": "polaroid_665_negative_hc",
+       "label": "High contrast",
+       "index": 108
+      }
+     ]
+    },
+    {
+     "id": "polaroid_669",
+     "name": "669",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_669_--",
+       "label": "− −",
+       "index": 9
+      },
+      {
+       "id": "polaroid_669_-",
+       "label": "−",
+       "index": 10
+      },
+      {
+       "id": "polaroid_669",
+       "label": "Normal",
+       "index": 11
+      },
+      {
+       "id": "polaroid_669_+",
+       "label": "+",
+       "index": 12
+      },
+      {
+       "id": "polaroid_669_++",
+       "label": "+ +",
+       "index": 13
+      },
+      {
+       "id": "polaroid_669_+++",
+       "label": "+ + +",
+       "index": 14
+      }
+     ]
+    },
+    {
+     "id": "polaroid_669_cold",
+     "name": "669 Cold",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_669_cold_--",
+       "label": "− −",
+       "index": 109
+      },
+      {
+       "id": "polaroid_669_cold_-",
+       "label": "−",
+       "index": 110
+      },
+      {
+       "id": "polaroid_669_cold",
+       "label": "Normal",
+       "index": 111
+      },
+      {
+       "id": "polaroid_669_cold_+",
+       "label": "+",
+       "index": 112
+      }
+     ]
+    },
+    {
+     "id": "polaroid_690",
+     "name": "690",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_690_--",
+       "label": "− −",
+       "index": 15
+      },
+      {
+       "id": "polaroid_690_-",
+       "label": "−",
+       "index": 16
+      },
+      {
+       "id": "polaroid_690",
+       "label": "Normal",
+       "index": 17
+      },
+      {
+       "id": "polaroid_690_+",
+       "label": "+",
+       "index": 18
+      },
+      {
+       "id": "polaroid_690_++",
+       "label": "+ +",
+       "index": 19
+      }
+     ]
+    },
+    {
+     "id": "polaroid_690_cold",
+     "name": "690 Cold",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_690_cold_--",
+       "label": "− −",
+       "index": 113
+      },
+      {
+       "id": "polaroid_690_cold_-",
+       "label": "−",
+       "index": 114
+      },
+      {
+       "id": "polaroid_690_cold",
+       "label": "Normal",
+       "index": 115
+      },
+      {
+       "id": "polaroid_690_cold_+",
+       "label": "+",
+       "index": 116
+      },
+      {
+       "id": "polaroid_690_cold_++",
+       "label": "+ +",
+       "index": 117
+      }
+     ]
+    },
+    {
+     "id": "polaroid_690_warm",
+     "name": "690 Warm",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_690_warm_--",
+       "label": "− −",
+       "index": 118
+      },
+      {
+       "id": "polaroid_690_warm_-",
+       "label": "−",
+       "index": 119
+      },
+      {
+       "id": "polaroid_690_warm",
+       "label": "Normal",
+       "index": 120
+      },
+      {
+       "id": "polaroid_690_warm_+",
+       "label": "+",
+       "index": 121
+      },
+      {
+       "id": "polaroid_690_warm_++",
+       "label": "+ +",
+       "index": 122
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-70",
+     "name": "PX-70",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-70_--",
+       "label": "− −",
+       "index": 48
+      },
+      {
+       "id": "polaroid_px-70_-",
+       "label": "−",
+       "index": 49
+      },
+      {
+       "id": "polaroid_px-70",
+       "label": "Normal",
+       "index": 50
+      },
+      {
+       "id": "polaroid_px-70_+",
+       "label": "+",
+       "index": 51
+      },
+      {
+       "id": "polaroid_px-70_++",
+       "label": "+ +",
+       "index": 52
+      },
+      {
+       "id": "polaroid_px-70_+++",
+       "label": "+ + +",
+       "index": 53
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-70_cold",
+     "name": "PX-70 Cold",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-70_cold_--",
+       "label": "− −",
+       "index": 54
+      },
+      {
+       "id": "polaroid_px-70_cold_-",
+       "label": "−",
+       "index": 55
+      },
+      {
+       "id": "polaroid_px-70_cold",
+       "label": "Normal",
+       "index": 56
+      },
+      {
+       "id": "polaroid_px-70_cold_+",
+       "label": "+",
+       "index": 57
+      },
+      {
+       "id": "polaroid_px-70_cold_++",
+       "label": "+ +",
+       "index": 58
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-70_warm",
+     "name": "PX-70 Warm",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-70_warm_--",
+       "label": "− −",
+       "index": 59
+      },
+      {
+       "id": "polaroid_px-70_warm_-",
+       "label": "−",
+       "index": 60
+      },
+      {
+       "id": "polaroid_px-70_warm",
+       "label": "Normal",
+       "index": 61
+      },
+      {
+       "id": "polaroid_px-70_warm_+",
+       "label": "+",
+       "index": 62
+      },
+      {
+       "id": "polaroid_px-70_warm_++",
+       "label": "+ +",
+       "index": 63
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-100uv+_cold",
+     "name": "PX-100UV+ Cold",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-100uv+_cold_--",
+       "label": "− −",
+       "index": 20
+      },
+      {
+       "id": "polaroid_px-100uv+_cold_-",
+       "label": "−",
+       "index": 21
+      },
+      {
+       "id": "polaroid_px-100uv+_cold",
+       "label": "Normal",
+       "index": 22
+      },
+      {
+       "id": "polaroid_px-100uv+_cold_+",
+       "label": "+",
+       "index": 23
+      },
+      {
+       "id": "polaroid_px-100uv+_cold_++",
+       "label": "+ +",
+       "index": 24
+      },
+      {
+       "id": "polaroid_px-100uv+_cold_+++",
+       "label": "+ + +",
+       "index": 25
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-100uv+_warm",
+     "name": "PX-100UV+ Warm",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-100uv+_warm_--",
+       "label": "− −",
+       "index": 26
+      },
+      {
+       "id": "polaroid_px-100uv+_warm_-",
+       "label": "−",
+       "index": 27
+      },
+      {
+       "id": "polaroid_px-100uv+_warm",
+       "label": "Normal",
+       "index": 28
+      },
+      {
+       "id": "polaroid_px-100uv+_warm_+",
+       "label": "+",
+       "index": 29
+      },
+      {
+       "id": "polaroid_px-100uv+_warm_++",
+       "label": "+ +",
+       "index": 30
+      },
+      {
+       "id": "polaroid_px-100uv+_warm_+++",
+       "label": "+ + +",
+       "index": 31
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-680",
+     "name": "PX-680",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-680_--",
+       "label": "− −",
+       "index": 32
+      },
+      {
+       "id": "polaroid_px-680_-",
+       "label": "−",
+       "index": 33
+      },
+      {
+       "id": "polaroid_px-680",
+       "label": "Normal",
+       "index": 34
+      },
+      {
+       "id": "polaroid_px-680_+",
+       "label": "+",
+       "index": 35
+      },
+      {
+       "id": "polaroid_px-680_++",
+       "label": "+ +",
+       "index": 36
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-680_cold",
+     "name": "PX-680 Cold",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-680_cold_--",
+       "label": "− −",
+       "index": 37
+      },
+      {
+       "id": "polaroid_px-680_cold_-",
+       "label": "−",
+       "index": 38
+      },
+      {
+       "id": "polaroid_px-680_cold",
+       "label": "Normal",
+       "index": 39
+      },
+      {
+       "id": "polaroid_px-680_cold_+",
+       "label": "+",
+       "index": 40
+      },
+      {
+       "id": "polaroid_px-680_cold_++",
+       "label": "+ +",
+       "index": 41
+      },
+      {
+       "id": "polaroid_px-680_cold_++_alt",
+       "label": "+ + alternative",
+       "index": 42
+      }
+     ]
+    },
+    {
+     "id": "polaroid_px-680_warm",
+     "name": "PX-680 Warm",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_px-680_warm_--",
+       "label": "− −",
+       "index": 43
+      },
+      {
+       "id": "polaroid_px-680_warm_-",
+       "label": "−",
+       "index": 44
+      },
+      {
+       "id": "polaroid_px-680_warm",
+       "label": "Normal",
+       "index": 45
+      },
+      {
+       "id": "polaroid_px-680_warm_+",
+       "label": "+",
+       "index": 46
+      },
+      {
+       "id": "polaroid_px-680_warm_++",
+       "label": "+ +",
+       "index": 47
+      }
+     ]
+    },
+    {
+     "id": "polaroid_time_zero_expired",
+     "name": "Time Zero Expired",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_time_zero_expired_---",
+       "label": "− − −",
+       "index": 64
+      },
+      {
+       "id": "polaroid_time_zero_expired_--",
+       "label": "− −",
+       "index": 65
+      },
+      {
+       "id": "polaroid_time_zero_expired_-",
+       "label": "−",
+       "index": 66
+      },
+      {
+       "id": "polaroid_time_zero_expired",
+       "label": "Normal",
+       "index": 67
+      },
+      {
+       "id": "polaroid_time_zero_expired_+",
+       "label": "+",
+       "index": 68
+      },
+      {
+       "id": "polaroid_time_zero_expired_++",
+       "label": "+ +",
+       "index": 69
+      }
+     ]
+    },
+    {
+     "id": "polaroid_time_zero_expired_cold",
+     "name": "Time Zero Expired Cold",
+     "brand": "Polaroid",
+     "mono": false,
+     "grain": 15,
+     "halation": 15,
+     "variants": [
+      {
+       "id": "polaroid_time_zero_expired_cold_---",
+       "label": "− − −",
+       "index": 70
+      },
+      {
+       "id": "polaroid_time_zero_expired_cold_--",
+       "label": "− −",
+       "index": 71
+      },
+      {
+       "id": "polaroid_time_zero_expired_cold_-",
+       "label": "−",
+       "index": 72
+      },
+      {
+       "id": "polaroid_time_zero_expired_cold",
+       "label": "Normal",
+       "index": 73
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "digital",
+   "name": "Fuji digital",
+   "films": [
+    {
+     "id": "fuji_xtrans_iii_acros",
+     "name": "Acros",
+     "brand": "Fuji",
+     "mono": true,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_acros",
+       "label": "Normal",
+       "index": 0
+      },
+      {
+       "id": "fuji_xtrans_iii_acros+ye",
+       "label": "Yellow filter",
+       "index": 1
+      },
+      {
+       "id": "fuji_xtrans_iii_acros+r",
+       "label": "Red filter",
+       "index": 2
+      },
+      {
+       "id": "fuji_xtrans_iii_acros+g",
+       "label": "Green filter",
+       "index": 3
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_astia",
+     "name": "Astia",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_astia",
+       "label": "Normal",
+       "index": 4
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_classic_chrome",
+     "name": "Classic Chrome",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_classic_chrome",
+       "label": "Normal",
+       "index": 5
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_mono",
+     "name": "Mono",
+     "brand": "Fuji",
+     "mono": true,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_mono",
+       "label": "Normal",
+       "index": 6
+      },
+      {
+       "id": "fuji_xtrans_iii_mono+ye",
+       "label": "Yellow filter",
+       "index": 7
+      },
+      {
+       "id": "fuji_xtrans_iii_mono+r",
+       "label": "Red filter",
+       "index": 8
+      },
+      {
+       "id": "fuji_xtrans_iii_mono+g",
+       "label": "Green filter",
+       "index": 9
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_pro_neg_hi",
+     "name": "Pro Neg Hi",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_pro_neg_hi",
+       "label": "Normal",
+       "index": 10
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_pro_neg_std",
+     "name": "Pro Neg Std",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_pro_neg_std",
+       "label": "Normal",
+       "index": 11
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_provia",
+     "name": "Provia",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_provia",
+       "label": "Normal",
+       "index": 12
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_sepia",
+     "name": "Sepia",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_sepia",
+       "label": "Normal",
+       "index": 13
+      }
+     ]
+    },
+    {
+     "id": "fuji_xtrans_iii_velvia",
+     "name": "Velvia",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 0,
+     "halation": 0,
+     "variants": [
+      {
+       "id": "fuji_xtrans_iii_velvia",
+       "label": "Normal",
+       "index": 14
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "print",
+   "name": "Cinema print",
+   "films": [
+    {
+     "id": "fuji_3510",
+     "name": "3510",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 20,
+     "halation": 40,
+     "variants": [
+      {
+       "id": "fuji_3510_constlclip",
+       "label": "Clip",
+       "index": 0
+      },
+      {
+       "id": "fuji_3510_constlmap",
+       "label": "Map",
+       "index": 1
+      },
+      {
+       "id": "fuji_3510_cuspclip",
+       "label": "Cusp",
+       "index": 2
+      }
+     ]
+    },
+    {
+     "id": "fuji_3513",
+     "name": "3513",
+     "brand": "Fuji",
+     "mono": false,
+     "grain": 20,
+     "halation": 40,
+     "variants": [
+      {
+       "id": "fuji_3513_constlclip",
+       "label": "Clip",
+       "index": 3
+      },
+      {
+       "id": "fuji_3513_constlmap",
+       "label": "Map",
+       "index": 4
+      },
+      {
+       "id": "fuji_3513_cuspclip",
+       "label": "Cusp",
+       "index": 5
+      }
+     ]
+    },
+    {
+     "id": "kodak_2383",
+     "name": "2383",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 20,
+     "halation": 40,
+     "variants": [
+      {
+       "id": "kodak_2383_constlclip",
+       "label": "Clip",
+       "index": 6
+      },
+      {
+       "id": "kodak_2383_constlmap",
+       "label": "Map",
+       "index": 7
+      },
+      {
+       "id": "kodak_2383_cuspclip",
+       "label": "Cusp",
+       "index": 8
+      }
+     ]
+    },
+    {
+     "id": "kodak_2393",
+     "name": "2393",
+     "brand": "Kodak",
+     "mono": false,
+     "grain": 20,
+     "halation": 40,
+     "variants": [
+      {
+       "id": "kodak_2393_constlclip",
+       "label": "Clip",
+       "index": 9
+      },
+      {
+       "id": "kodak_2393_constlmap",
+       "label": "Map",
+       "index": 10
+      },
+      {
+       "id": "kodak_2393_cuspclip",
+       "label": "Cusp",
+       "index": 11
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
