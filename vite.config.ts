@@ -1,7 +1,9 @@
 import { defineConfig } from 'vitest/config';
+import { serviceWorker } from './src/pwa/build.ts';
 
 export default defineConfig({
   base: './',
+  plugins: [serviceWorker()],
   server: { port: 5180, strictPort: true },
   assetsInclude: ['**/*.cube'],
   worker: { format: 'es' },

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:browser": "playwright test",
-    "looks": "node scripts/make-looks.ts"
+    "looks": "node scripts/make-looks.ts",
+    "icons": "node scripts/make-icons.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

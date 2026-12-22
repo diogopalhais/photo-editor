@@ -5,6 +5,7 @@ import { favourites, isFavourite, toggleFavourite } from './looks/favourites.ts'
 import { type Film, FILMS, filmFromFile, fullName, type Look, loadLook, mainLook, POPULAR, STYLES } from './looks/looks.ts';
 import { filmPicture } from './looks/roll.ts';
 import { openPhoto, type Photo } from './photo.ts';
+import { workOffline } from './pwa/offline.ts';
 import { ADJUSTMENTS, type Adjustment, isNeutral, NEUTRAL } from './render/adjust.ts';
 import { type Develop, Renderer } from './render/renderer.ts';
 
@@ -575,3 +576,5 @@ canvas.addEventListener('webglcontextrestored', () => {
     fail(error);
   }
 });
+
+workOffline();

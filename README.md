@@ -19,6 +19,8 @@ Drop, paste or choose a photo, then use the four tools in any order:
 
 Hold **Compare** to see the original.
 
+You can install it as an app from the browser's menu, such as "Install" in Chrome or "Add to Home Screen" on an iPhone. Then it also works without a connection.
+
 ![The Adjust tool on a desktop: sliders for light, colour and edges, and the photo with soft, darker corners](docs/images/adjust.jpg)
 
 On a phone, the controls are below the photo:
@@ -45,6 +47,7 @@ Then open http://localhost:5180.
 - **Unit tests:** `pnpm test`
 - **Browser tests:** `pnpm test:browser`. Run `pnpm exec playwright install chromium webkit` once before.
 - **Make the project's own looks again:** `pnpm looks`, after you change a recipe in [film.ts](src/looks/film.ts).
+- **Make the app icons again:** `pnpm icons`, after you change [icon.svg](public/icon.svg).
 
 ## Looks and licence
 
