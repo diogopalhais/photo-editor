@@ -14,7 +14,11 @@ void main() {
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
 
-/** Keeps only bright light. Stored as a square root, to keep precision in 8 bits. */
+/**
+ * Finds the lights that cause halation: bright areas, and red lights, which have a low brightness but expose the
+ * red layer of the film fully. Clipped areas count more, because the real light was brighter than the photo shows.
+ * Stored as the square root of a quarter, so the range 0-4 fits in a texture that holds 0-1.
+ */
 export const BRIGHT = `${HEAD}
 uniform sampler2D u_source;
 in vec2 v_pos;
@@ -23,7 +27,9 @@ void main() {
   vec4 s = texture(u_source, v_pos);
   vec3 c = mix(vec3(1.0), s.rgb, s.a);
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  o = vec4(sqrt(c * smoothstep(0.5, 0.95, l)), 1.0);
+  float light = max(l * smoothstep(0.5, 0.95, l), c.r * smoothstep(0.7, 1.0, c.r));
+  light *= 1.0 + 3.0 * smoothstep(0.85, 1.0, light);
+  o = vec4(vec3(sqrt(light / 4.0)), 1.0);
 }`;
 
 export const BLUR = `${HEAD}
@@ -43,7 +49,7 @@ void main() {
   o = vec4(sqrt(sum / total), 1.0);
 }`;
 
-/** The full edit, in this order: edge blur, light and colour, halation, vignette, LUT, grain. */
+/** The full edit, in this order: edge blur, light and colour, vignette, LUT, halation, grain. */
 export const DEVELOP = `${HEAD}
 uniform sampler2D u_source;
 uniform sampler2D u_glow;
@@ -57,7 +63,7 @@ uniform vec3 u_domainMin;
 uniform vec3 u_domainMax;
 uniform float u_strength;
 uniform float u_grain;
-uniform float u_grainColour; // 0 = grey grain
+uniform bool u_mono;        // grain and halation without colour
 uniform float u_halation;
 uniform bool u_adjust;
 uniform float u_brightness, u_contrast, u_highlights, u_midtones, u_shadows, u_warmth, u_tint, u_saturation, u_vignette;
@@ -69,6 +75,10 @@ out vec4 o;
 vec3 toSrgb(vec3 c) {
   c = clamp(c, 0.0, 1.0);
   return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+vec3 toLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
 }
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
@@ -93,12 +103,26 @@ vec3 adjust(vec3 c) {
   float l = dot(c, LUMA);
   float x = toSrgb(vec3(l)).r;
   float y = clamp(tone(x), 0.0, 1.0);
-  float target = y <= 0.04045 ? y / 12.92 : pow((y + 0.055) / 1.055, 2.4);
+  float target = toLinear(vec3(y)).r;
   c *= (target + 1e-5) / (l + 1e-5);
   return max(mix(vec3(dot(c, LUMA)), c, 1.0 + u_saturation), 0.0);
 }
 
 vec3 photo(vec4 s) { return mix(vec3(1.0), s.rgb, s.a); }
+
+// Red light that comes back from the base of the film. Small lights get a clear glow, and large bright areas
+// reach a limit, so a white sky does not turn the photo red.
+vec3 halation(vec2 uv) {
+  float extra = smoothstep(0.4, 1.0, u_halation); // above 40, it gets much stronger and spreads wider
+  float near = texture(u_glow, uv).r;
+  float wide = texture(u_wideGlow, uv).r;
+  vec2 energy = vec2(near * near, wide * wide) * 4.0;
+  if (u_adjust) energy *= exp2(u_brightness * 2.0);
+  energy = 1.0 - exp(-energy * vec2(2.5, 4.0));
+  energy *= vec2(u_halation * 0.5 + extra * 1.3, extra * 0.7);
+  if (u_mono) return vec3(dot(energy, vec2(0.35, 0.25)));
+  return energy.x * vec3(1.0, 0.16, 0.04) + energy.y * vec3(1.0, 0.06, 0.02);
+}
 
 // Averages points in a circle, like a lens that is out of focus. Each point reads a smaller copy of
 // the photo that covers the gap to the next point, so the result is smooth.
@@ -142,24 +166,20 @@ void main() {
 
   if (u_adjust) light = adjust(light);
 
-  if (u_halation > 0.0) {
-    // The glow follows the brightness control. Above 40, it gets much stronger and spreads wider.
-    float extra = smoothstep(0.4, 1.0, u_halation);
-    vec3 near = texture(u_glow, uv).rgb;
-    vec3 wide = texture(u_wideGlow, uv).rgb;
-    vec3 glow = near * near * (u_halation * 0.5 + extra * 1.3) + wide * wide * extra * 1.1;
-    if (u_adjust) glow *= exp2(u_brightness * 2.0);
-    float l = dot(light, LUMA);
-    light += glow * vec3(1.0, 0.26, 0.06) * (1.0 - smoothstep(0.2, 0.9, l));
-  }
-
-  light *= exp2(-1.8 * u_vignette * smoothstep(0.3, 1.05, edge));
+  float vignette = exp2(-1.8 * u_vignette * smoothstep(0.3, 1.05, edge));
+  light *= vignette;
 
   vec3 c = toSrgb(light);
   if (u_lutSize > 0.0) {
     vec3 t = clamp((c - u_domainMin) / (u_domainMax - u_domainMin), 0.0, 1.0);
     vec3 graded = texture(u_lut, (t * (u_lutSize - 1.0) + 0.5) / u_lutSize).rgb;
     c = mix(c, clamp(graded, 0.0, 1.0), u_strength);
+  }
+
+  // After the LUT, so that a cool film such as 800T does not change the colour of the glow.
+  if (u_halation > 0.0) {
+    vec3 film = toLinear(c);
+    c = toSrgb(film + halation(uv) * vignette * (1.0 - smoothstep(0.2, 0.9, dot(film, LUMA))));
   }
 
   if (u_grain > 0.0) {
@@ -170,7 +190,7 @@ void main() {
     vec3 fine = noise(p) / max(1.0, size);
     vec3 coarse = noise(mat2(0.8, -0.6, 0.6, 0.8) * p * 0.45 + 91.7) / max(1.0, size * 0.45);
     vec3 n = fine * 0.65 + coarse * 0.6;
-    n = mix(vec3(dot(n, vec3(1.0 / 3.0)) * 1.6), n, u_grainColour);
+    n = mix(vec3(dot(n, vec3(1.0 / 3.0)) * 1.6), n, u_mono ? 0.0 : 0.35);
     float l = dot(c, vec3(0.299, 0.587, 0.114));
     c += n * u_grain * 0.2 * (0.12 + 0.88 * smoothstep(0.0, 0.3, l) * (1.0 - 0.75 * smoothstep(0.55, 1.0, l)));
   }

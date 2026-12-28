@@ -7,7 +7,7 @@ export interface Develop {
   cube: Cube | null;
   strength: number;
   grain: number;
-  /** Grain without colour, for black and white looks. */
+  /** Grain and halation without colour, for black and white looks. */
   mono: boolean;
   halation: number;
   /** Light, colour and edges. Omit it for no change. */
@@ -44,6 +44,8 @@ export class Renderer {
   private readonly bright: Program;
   private readonly blur: Program;
   private readonly develop: Program;
+  /** Format of the glow. 16 bits keep a wide, faint glow smooth. Some devices can only draw to 8 bits. */
+  private readonly glowFormat: number;
   private readonly luts = new Map<Cube, WebGLTexture>();
   private source: WebGLTexture | null = null;
   private glow: WebGLTexture | null = null;
@@ -57,6 +59,8 @@ export class Renderer {
     this.gl = gl;
     this.canvas = canvas;
     this.maxSide = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+    const wide = gl.getExtension('EXT_color_buffer_float') ?? gl.getExtension('EXT_color_buffer_half_float');
+    this.glowFormat = wide ? gl.RGBA16F : gl.RGBA8;
     this.bright = this.compile(BRIGHT);
     this.blur = this.compile(BLUR);
     this.develop = this.compile(DEVELOP);
@@ -132,7 +136,7 @@ export class Renderer {
     gl.uniform3fv(p.at('u_domainMax'), edit.cube?.domainMax ?? [1, 1, 1]);
     gl.uniform1f(p.at('u_strength'), edit.strength);
     gl.uniform1f(p.at('u_grain'), edit.grain);
-    gl.uniform1f(p.at('u_grainColour'), edit.mono ? 0 : 0.35);
+    gl.uniform1i(p.at('u_mono'), edit.mono ? 1 : 0);
     gl.uniform1f(p.at('u_halation'), edit.halation);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -144,7 +148,7 @@ export class Renderer {
     const w = Math.max(1, Math.round(this.width * k));
     const h = Math.max(1, Math.round(this.height * k));
     const pass = (program: Program, input: WebGLTexture | null, dx = 0, dy = 0) => {
-      const target = this.makeTarget(w, h);
+      const target = this.makeTarget(w, h, this.glowFormat);
       program.use();
       gl.viewport(0, 0, w, h);
       this.bind(0, gl.TEXTURE_2D, input, program.at('u_source'));
@@ -178,12 +182,12 @@ export class Renderer {
     return texture;
   }
 
-  private makeTarget(width: number, height: number): Target {
+  private makeTarget(width: number, height: number, format: number = this.gl.RGBA8): Target {
     const { gl } = this;
     const texture = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, format, width, height);
     this.filter(gl.LINEAR);
     const framebuffer = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
