@@ -19,7 +19,7 @@ export interface Film {
   style: string;
   grain: number;
   halation: number;
-  /** Black and white films get grain without colour. */
+  /** Black and white films get grain and halation without colour. */
   mono: boolean;
   looks: Look[];
 }
@@ -139,7 +139,9 @@ export async function filmFromFile(file: File): Promise<Film> {
   const cube = parseCube(await file.text());
   const id = crypto.randomUUID();
   const name = cube.title || file.name.replace(/\.cube$/i, '');
-  const film: Film = { id, name, brand: '', style: 'added', grain: 0, halation: 0, mono: false, looks: [] };
+  const { data } = cube;
+  const mono = data.every((v, i) => Math.abs(v - data[i - (i % 3)]!) < 0.02);
+  const film: Film = { id, name, brand: '', style: 'added', grain: 0, halation: 0, mono, looks: [] };
   film.looks.push({ id, label: 'Normal', film, cube, load: async () => cube });
   return film;
 }

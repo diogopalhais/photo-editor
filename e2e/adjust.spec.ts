@@ -72,6 +72,36 @@ test('halation gets much stronger and wider above 40', async ({ page }) => {
   expect(full[1]! - off[1]!).toBeGreaterThan(20);
 });
 
+test('red lights glow, the glow stays red with 800T, and it has no colour with a black and white film', async ({ page }) => {
+  await page.goto('/');
+  const [red, tungsten, mono] = await page.evaluate(async () => {
+    const { Renderer, FULL_VIEW } = await import('/src/render/renderer.ts' as string);
+    const { FILMS, loadLook, mainLook } = await import('/src/looks/looks.ts' as string);
+    const cube = await loadLook(mainLook(FILMS.find((f: { id: string }) => f.id === '800t')));
+    // The colour that halation adds 6 pixels from a light, on black.
+    const glow = async (light: string, edit: object) => {
+      const c = new OffscreenCanvas(512, 512).getContext('2d')!;
+      c.fillRect(0, 0, 512, 512);
+      c.fillStyle = light;
+      c.fillRect(236, 236, 40, 40);
+      const renderer = new Renderer(document.createElement('canvas'));
+      renderer.setPhoto(await createImageBitmap(c.canvas));
+      const at = (halation: number) => {
+        const all = { cube: null, strength: 1, grain: 0, mono: false, halation, view: FULL_VIEW, viewWidth: 512, ...edit };
+        return [...renderer.read(all, 512, 512).data.slice((256 * 512 + 282) * 4, (256 * 512 + 282) * 4 + 3)] as number[];
+      };
+      const off = at(0);
+      return at(1).map((v, i) => v - off[i]!);
+    };
+    return [await glow('#f00', {}), await glow('#fff', { cube }), await glow('#fff', { mono: true })];
+  });
+  expect(red![0]).toBeGreaterThan(60);
+  expect(tungsten![0]).toBeGreaterThan(100);
+  expect(tungsten![0]).toBeGreaterThan(2 * tungsten![2]!);
+  expect(mono![0]).toBeGreaterThan(40);
+  expect(Math.max(...mono!) - Math.min(...mono!)).toBeLessThanOrEqual(1);
+});
+
 test('adjustments work without a film, reset, and do not pass to the next photo', async ({ page }) => {
   await page.goto('/');
   await openPhoto(page, await makePhoto(page, 300, 200));
