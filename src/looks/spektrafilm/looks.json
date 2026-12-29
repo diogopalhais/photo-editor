@@ -1,0 +1,55 @@
+{
+  "credit": "Derived from spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm, CC BY-SA 4.0. Modified: see CHANGELOG.txt.",
+  "size": 17,
+  "films": [
+    {
+      "id": "vision3_500t",
+      "name": "Vision3 500T",
+      "brand": "Kodak",
+      "grain": 45,
+      "halation": 10
+    },
+    {
+      "id": "vision3_250d",
+      "name": "Vision3 250D",
+      "brand": "Kodak",
+      "grain": 30,
+      "halation": 10
+    },
+    {
+      "id": "cinestill_400d",
+      "name": "400D",
+      "brand": "CineStill",
+      "grain": 40,
+      "halation": 55
+    },
+    {
+      "id": "cinestill_50d",
+      "name": "50D",
+      "brand": "CineStill",
+      "grain": 10,
+      "halation": 45
+    },
+    {
+      "id": "kodak_ektar_100",
+      "name": "Ektar 100",
+      "brand": "Kodak",
+      "grain": 15,
+      "halation": 25
+    },
+    {
+      "id": "fuji_400h",
+      "name": "400H",
+      "brand": "Fuji",
+      "grain": 40,
+      "halation": 25
+    },
+    {
+      "id": "fuji_superia_x-tra_400",
+      "name": "Superia X-Tra 400",
+      "brand": "Fuji",
+      "grain": 40,
+      "halation": 25
+    }
+  ]
+}

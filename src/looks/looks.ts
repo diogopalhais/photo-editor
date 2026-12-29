@@ -1,6 +1,8 @@
 import type { Catalogue } from './catalogue.ts';
 import { type Cube, parseCube } from './cube.ts';
 import catalogueJson from './film-luts/catalogue.json';
+import spektrafilm from './spektrafilm/looks.json';
+import spektrafilmUrl from './spektrafilm/looks.bin?url';
 
 /** One colour table plus its default grain and halation. */
 export interface Look {
@@ -35,16 +37,22 @@ async function download(url: string | undefined): Promise<Response> {
   return response;
 }
 
-const loadedPacks = new Map<string, Promise<Uint16Array>>();
-/** Every style has one file with all its colour tables. It is downloaded once, when a film of that style is chosen. */
-function pack(style: string): Promise<Uint16Array> {
-  let data = loadedPacks.get(style);
+const loadedPacks = new Map<string | undefined, Promise<Uint16Array>>();
+/** A pack is one file with many colour tables. It is downloaded once, when one of its films is chosen. */
+function pack(url: string | undefined): Promise<Uint16Array> {
+  let data = loadedPacks.get(url);
   if (!data) {
-    data = download(packs[`./film-luts/packs/${style}.bin`]).then(async (r) => new Uint16Array(await r.arrayBuffer()));
-    data.catch(() => loadedPacks.delete(style)); // so the next try downloads again
-    loadedPacks.set(style, data);
+    data = download(url).then(async (r) => new Uint16Array(await r.arrayBuffer()));
+    data.catch(() => loadedPacks.delete(url)); // so the next try downloads again
+    loadedPacks.set(url, data);
   }
   return data;
+}
+
+async function cubeFromPack(url: string | undefined, title: string, size: number, index: number): Promise<Cube> {
+  const values = size ** 3 * 3;
+  const data = Float32Array.from((await pack(url)).subarray(index * values, (index + 1) * values), (v) => v / 65535);
+  return { title, size, data, domainMin: [0, 0, 0], domainMax: [1, 1, 1] };
 }
 
 function own(id: string, name: string, brand: string, grain: number, halation: number): Film {
@@ -66,25 +74,35 @@ const OWN = [
 const PACKED: Film[] = catalogue.styles.flatMap((style) =>
   style.films.map(({ variants, ...rest }) => {
     const film: Film = { ...rest, style: style.id, looks: [] };
-    const values = catalogue.size ** 3 * 3;
     film.looks = variants.map(({ id, label, index }) => ({
       id,
       label,
       film,
       cube: null,
-      load: async () => ({
-        title: id,
-        size: catalogue.size,
-        data: Float32Array.from((await pack(style.id)).subarray(index * values, (index + 1) * values), (v) => v / 65535),
-        domainMin: [0, 0, 0],
-        domainMax: [1, 1, 1],
-      }),
+      load: () => cubeFromPack(packs[`./film-luts/packs/${style.id}.bin`], id, catalogue.size, index),
     }));
     return film;
   }),
 );
 
-export const FILMS: Film[] = [...OWN, ...PACKED];
+/** Films made from the measured profiles of spektrafilm. See spektrafilm/CHANGELOG.txt. */
+const MEASURED: Film[] = spektrafilm.films.map(({ id, ...rest }, index) => {
+  const film: Film = { ...rest, id, style: 'negative', mono: false, looks: [] };
+  const load = () => cubeFromPack(spektrafilmUrl, id, spektrafilm.size, index);
+  film.looks.push({ id, label: 'Normal', film, cube: null, load });
+  // The look that this one replaces stays as a variant.
+  for (const { id: oldId, label, load } of PACKED.find((old) => old.id === id)?.looks ?? [])
+    film.looks.push({
+      id: oldId === id ? `${id}_earlier` : oldId,
+      label: label === 'Normal' ? 'Earlier' : `Earlier ${label}`,
+      film,
+      cube: null,
+      load,
+    });
+  return film;
+});
+
+export const FILMS: Film[] = [...OWN, ...MEASURED, ...PACKED.filter(({ id }) => !MEASURED.some((film) => film.id === id))];
 export const STYLES = catalogue.styles.map(({ id, name }) => ({ id, name }));
 
 export const POPULAR: Film[] = [
@@ -102,6 +120,8 @@ export const POPULAR: Film[] = [
   'fuji_superia_reala_100',
   'agfa_vista_200',
   '800t',
+  'cinestill_400d',
+  'vision3_500t',
   'kodak_kodachrome_64',
   'kodak_ektachrome_100_vs',
   'fuji_velvia_50',

@@ -23,6 +23,7 @@ const FAMILIES: [RegExp, Colours][] = [
   [/^gold/, { body: '#e8a92c', band: '#b8342a' }],
   [/^ultramax/, { body: '#e8b23a', band: '#2f5fa6' }],
   [/^c200/, { body: '#e6ebe3', band: '#2c7f4f' }],
+  [/^vision3/, { body: '#24252b', band: '#e3a72f' }],
   [/portra_160/, { body: '#33313a', band: '#a58fc9' }],
   [/portra_400/, { body: '#33313a', band: '#d9a566' }],
   [/portra_800/, { body: '#33313a', band: '#6fb0a6' }],
@@ -65,7 +66,7 @@ function inkOn(hex: string): string {
 
 /** The short text on the label: the film speed, or the first letters of the name. */
 const codeOf = (film: Film): string =>
-  film.name.match(/\d+[A-Z]*/)?.[0].slice(0, 4) ?? film.name.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 3).toUpperCase();
+  (film.name.match(/\b\d+[A-Z]*/) ?? film.name.match(/\d+[A-Z]*/))?.[0].slice(0, 4) ?? film.name.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 3).toUpperCase();
 
 const SVG = 'http://www.w3.org/2000/svg';
 
