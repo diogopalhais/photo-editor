@@ -78,7 +78,8 @@ header button:last-child { justify-self: end; }
 #name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--faint); }
 #stage { grid-area: stage; min-height: 0; margin: 4px 16px 20px; display: grid; place-items: center; }
 #frame { position: relative; }
-#canvas { display: block; width: 100%; height: 100%; outline: 1px solid var(--hairline); outline-offset: -1px; }
+#canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 1px solid var(--hairline); outline-offset: -1px; }
+#original { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 9px; font-size: 13px; background: rgb(18 18 17 / 0.8); pointer-events: none; }
 
 #crop, .crop-clip { position: absolute; inset: 0; }
 .crop-clip { overflow: hidden; pointer-events: none; }
@@ -135,6 +136,7 @@ header button:last-child { justify-self: end; }
 .sliders label > span { display: flex; justify-content: space-between; gap: 4px; color: var(--muted); white-space: nowrap; }
 .value { color: var(--text); font-variant-numeric: tabular-nums; }
 input[type='range'] {
+  --thumb: 16px;
   --a: calc(2px + var(--from, 0) * (100% - 4px)); --b: calc(2px + var(--to, 0) * (100% - 4px));
   appearance: none; display: block; width: 100%; min-width: 0; height: 28px; margin: 0; border-radius: 6px;
   background:
@@ -148,10 +150,15 @@ input.centred {
     linear-gradient(var(--track), var(--track)) center / 2px 8px no-repeat,
     linear-gradient(var(--track), var(--track)) center / calc(100% - 4px) 2px no-repeat;
 }
-input[type='range']::-webkit-slider-runnable-track { height: 16px; background: none; }
-input[type='range']::-moz-range-track { height: 16px; background: none; }
-input[type='range']::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--panel); }
-input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--panel); }
+input[type='range']::-webkit-slider-runnable-track { height: var(--thumb); background: none; }
+input[type='range']::-moz-range-track { height: var(--thumb); background: none; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--panel); }
+input[type='range']::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--panel); }
+/* On a touch screen, the whole label is the handle. See slider.ts. A vertical swipe still scrolls the panel. */
+@media (pointer: coarse) {
+  .sliders label { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  input[type='range'] { --thumb: 20px; pointer-events: none; }
+}
 
 /* Crop */
 #shapes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }

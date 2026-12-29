@@ -8,6 +8,7 @@ import { openPhoto, type Photo } from './photo.ts';
 import { workOffline } from './pwa/offline.ts';
 import { ADJUSTMENTS, type Adjustment, isNeutral, NEUTRAL } from './render/adjust.ts';
 import { type Develop, Renderer } from './render/renderer.ts';
+import { easySlider } from './slider.ts';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const canvas = $<HTMLCanvasElement>('#canvas');
@@ -494,7 +495,7 @@ const setAdjust = (id: Adjustment, value: number) => {
 for (const [id] of ADJUSTMENTS) {
   const input = $<HTMLInputElement>(`#${id}`);
   input.addEventListener('input', () => setAdjust(id, Number(input.value)));
-  input.addEventListener('dblclick', () => setAdjust(id, 0));
+  input.closest('label')!.addEventListener('dblclick', () => setAdjust(id, 0));
 }
 $('#reset-adjust').addEventListener('click', () => {
   edit.adjust = { ...NEUTRAL };
@@ -526,11 +527,14 @@ for (const id of SLIDERS)
     update();
   });
 
+for (const input of document.querySelectorAll<HTMLInputElement>('input[type=range]')) easySlider(input);
+
 const compare = $('#compare');
 const setCompare = (on: boolean) => {
   if (on === comparing) return;
   comparing = on;
   compare.setAttribute('aria-pressed', String(on));
+  $('#original').hidden = !on;
   redraw();
 };
 compare.addEventListener('pointerdown', () => setCompare(true));
@@ -543,6 +547,16 @@ compare.addEventListener('keydown', (event) => {
   }
 });
 compare.addEventListener('contextmenu', (event) => event.preventDefault());
+// Holding the photo does the same as the button. In the Crop tool, the crop box covers the photo and gets the events.
+canvas.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  canvas.setPointerCapture(event.pointerId);
+  setCompare(true);
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, () => setCompare(false));
+canvas.addEventListener('contextmenu', (event) => {
+  if (comparing) event.preventDefault(); // a long press on a phone
+});
 
 $('#save').addEventListener('click', () => void save());
 new ResizeObserver(redraw).observe(stage);
