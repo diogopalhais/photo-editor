@@ -1,0 +1,13 @@
+looks.bin and looks.json are derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm (version 0.3.4, commit 3bb2c2d2801ff68b92019cf1dbcbb133d60832bc)
+Licensed CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
+
+Modified by the photo-editor project (https://github.com/diogopalhais/photo-editor):
+
+- Made with scripts/make-spektrafilm-looks.py, from the film and print profiles that the script names.
+- The film's response to grey is replaced by a mild tone curve, because photos from cameras already have contrast.
+- The colour of the light, the contrast, the black level and the white level of each look are set by eye.
+- CineStill 50D uses the Vision3 50D profile. CineStill 400D is an estimate: the Vision3 250D profile in a warmer light.
+- Stored as tables of 17 x 17 x 17 colours with 16 bits. Grain and halation are separate settings of the app.
+
+Film names are trademarks of their owners. They only say which film a look imitates.

@@ -14,7 +14,7 @@ Drop, paste or choose a photo, then use the four tools in any order:
 
 - **Crop:** free or fixed shapes, rotate and straighten.
 - **Adjust:** brightness, contrast, highlights, midtones, shadows, warmth, tint, saturation, vignette and edge blur. Double-click a slider to reset it.
-- **Look:** 114 films in 294 versions, grouped by style. Set the strength, grain and halation, save favourites, or add your own `.cube` file.
+- **Look:** 119 films in 301 versions, grouped by style. Set the strength, grain and halation, save favourites, or add your own `.cube` file.
 - **Export:** JPEG or WebP. You see the real file size before you save.
 
 Hold **Compare** to see the original.
@@ -52,6 +52,7 @@ Then open http://localhost:5180.
 ## Looks and licence
 
 - **Code and five looks:** [MIT](LICENSE). Negative 01, Gold 200, UltraMax 400, C200 and 800T are made for this project, by eye. They are not measured from real film.
+- **Seven looks:** derived from [spektrafilm](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato, [CC BY-SA 4.0](src/looks/spektrafilm/SPEKTRAFILM_LICENSE.txt). Vision3 500T and 250D, CineStill 400D and 50D, Ektar 100, 400H and Superia X-Tra 400. We changed their tone and colour balance, and CineStill 400D is an estimate. See [CHANGELOG.txt](src/looks/spektrafilm/CHANGELOG.txt).
 - **The other 289 looks:** from [Film-Luts](https://github.com/YahiaAngelo/Film-Luts), which collects them from [G’MIC](https://gmic.eu). The MIT licence here does not cover them, and other people may hold rights in them. See [SOURCE.md](src/looks/film-luts/SOURCE.md).
 - **Film names:** trademarks of their owners. They only say which film a look imitates, and this project has no connection with those companies.
 - **Photos in the screenshots:** [Vadim Sherbakov](https://unsplash.com/photos/d6ebY-faOO0) and [Bonnie Meisels](https://unsplash.com/photos/Y5uyOoct2pg), on Unsplash.

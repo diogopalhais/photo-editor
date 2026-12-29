@@ -50,6 +50,9 @@ button:has(> .icon) { display: inline-flex; align-items: center; justify-content
 }
 h1 { margin-bottom: 8px; font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
 #empty p { font-size: 16px; color: var(--muted); text-wrap: pretty; }
+#empty #credit { position: absolute; inset: auto 24px max(16px, env(safe-area-inset-bottom)); font-size: 13px; color: var(--faint); text-wrap: balance; }
+#credit a { padding-block: 8px; color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+@media (hover: hover) and (pointer: fine) { #credit a:hover { color: var(--text); } }
 #rolls { display: flex; justify-content: center; margin-bottom: 4px; }
 #rolls svg { width: 104px; height: auto; margin: 0 -4px; overflow: visible; }
 @media (max-width: 559px) { #rolls svg:first-child, #rolls svg:last-child { display: none; } }

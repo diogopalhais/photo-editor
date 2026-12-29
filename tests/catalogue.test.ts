@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import spektrafilm from '../src/looks/spektrafilm/looks.json';
 import type { Catalogue } from '../src/looks/catalogue.ts';
 
 const folder = new URL('../src/looks/film-luts/', import.meta.url);
@@ -29,4 +30,16 @@ it.each(styles.map((style) => [style.name, style] as const))('the %s pack has ev
       const green = (i: number) => file.readUInt16LE(index * table + i * 6 + 2);
       expect(green(size ** 3 - 1), id).toBeGreaterThan(green(0) + 20000);
     }
+});
+
+it('the spektrafilm pack keeps the brightness of greys in every look', () => {
+  const file = readFileSync(new URL('../src/looks/spektrafilm/looks.bin', import.meta.url));
+  const n = spektrafilm.size;
+  expect(file.length).toBe(n ** 3 * 6 * spektrafilm.films.length);
+  for (const [index, { id }] of spektrafilm.films.entries()) {
+    const green = (step: number) => file.readUInt16LE((index * n ** 3 + step * (n * n + n + 1)) * 6 + 2) / 65535;
+    expect(green(0), id).toBeLessThan(0.1);
+    expect(Math.abs(green((n - 1) / 2) - 0.5), id).toBeLessThan(0.05);
+    expect(green(n - 1), id).toBeGreaterThan(0.92);
+  }
 });

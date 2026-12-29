@@ -14,7 +14,7 @@ const pressed = ['aria-pressed', 'true'] as const;
 test('every popular film loads and changes the photo in its own way', async ({ page }) => {
   await start(page);
   const films = page.locator('#films [data-film]');
-  await expect(films).toHaveCount(26); // 25 films and None
+  await expect(films).toHaveCount(28); // 27 films and None
   const seen = new Set<string>();
   for (const tile of await films.all()) {
     await tile.click();
@@ -22,7 +22,7 @@ test('every popular film loads and changes the photo in its own way', async ({ p
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
     seen.add((await page.locator('#canvas').screenshot()).toString('base64'));
   }
-  expect(seen.size).toBe(26);
+  expect(seen.size).toBe(28);
 });
 
 test('every look of the collection can be loaded', async ({ page }) => {
@@ -37,7 +37,7 @@ test('every look of the collection can be loaded', async ({ page }) => {
       }
     return count;
   });
-  expect(result).toBe(294); // 289 imported and 5 of our own
+  expect(result).toBe(301); // 289 from Film-Luts, 7 from spektrafilm and 5 of our own
 });
 
 test('variants keep the slider values, and another film resets them', async ({ page }) => {
@@ -53,6 +53,15 @@ test('variants keep the slider values, and another film resets them', async ({ p
   await expect(page.locator('#grain')).toHaveValue('55');
   await film(page, 'Gold 200').click();
   await expect(page.locator('#variants button')).toHaveCount(0);
+});
+
+test('a film with a new look keeps the earlier one as a variant', async ({ page }) => {
+  await start(page);
+  await film(page, '400H').click();
+  await expect(variant(page, 'Normal')).toHaveAttribute(...pressed);
+  await expect(page.locator('#variants button')).toHaveText(['Normal', 'Earlier −', 'Earlier', 'Earlier +', 'Earlier + +']);
+  await variant(page, 'Earlier').click();
+  await expect(variant(page, 'Earlier')).toHaveAttribute(...pressed);
 });
 
 test('favourites keep the exact variant after a reload, and can be removed', async ({ page }) => {
@@ -100,12 +109,12 @@ test('a film that cannot load gives a message, and works on the next try', async
   let blocked = true;
   await page.route(/\/negative[^/]*\.bin$/, (route) => (blocked ? route.abort() : route.continue()));
   await start(page);
-  await film(page, 'Ektar 100').click();
-  await expect(page.locator('#message')).toContainText('Kodak Ektar 100 could not be loaded');
+  await film(page, 'Portra 160').click();
+  await expect(page.locator('#message')).toContainText('Kodak Portra 160 could not be loaded');
   await expect(film(page, 'Negative 01')).toHaveAttribute(...pressed);
   blocked = false;
-  await film(page, 'Ektar 100').click();
-  await expect(film(page, 'Ektar 100')).toHaveAttribute(...pressed);
+  await film(page, 'Portra 160').click();
+  await expect(film(page, 'Portra 160')).toHaveAttribute(...pressed);
 });
 
 test('no film name is cut in any style', async ({ page }) => {

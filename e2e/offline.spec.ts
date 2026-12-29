@@ -51,6 +51,6 @@ test('an installed app saves every look, and other sites on the domain keep thei
   await ready(page);
   expect(await savedLooks(page)).toBe(0);
   await page.evaluate(() => dispatchEvent(new Event('appinstalled')));
-  await expect.poll(() => savedLooks(page)).toBe(10); // 6 packs and 4 of our own looks
+  await expect.poll(() => savedLooks(page)).toBe(11); // 7 packs and 4 of our own looks
   expect(await page.evaluate(() => caches.has('another-site'))).toBe(true);
 });
