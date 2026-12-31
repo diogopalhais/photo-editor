@@ -49,7 +49,7 @@ void main() {
   o = vec4(sqrt(sum / total), 1.0);
 }`;
 
-/** The full edit, in this order: edge blur, light and colour, vignette, LUT, halation, grain. */
+/** The full edit, in this order: edge blur, light and colour, vignette, LUT, halation, toning and fade, grain. */
 export const DEVELOP = `${HEAD}
 uniform sampler2D u_source;
 uniform sampler2D u_glow;
@@ -67,6 +67,7 @@ uniform bool u_mono;        // grain and halation without colour
 uniform float u_halation;
 uniform bool u_adjust;
 uniform float u_brightness, u_contrast, u_highlights, u_midtones, u_shadows, u_warmth, u_tint, u_saturation, u_vignette;
+uniform float u_fade, u_shadowTone, u_lightTone;
 uniform float u_blurRadius; // edge blur in the corners, in photo pixels
 uniform vec4 u_frame;       // crop inside the output: x, y, width, height
 in vec2 v_pos;
@@ -122,6 +123,15 @@ vec3 halation(vec2 uv) {
   energy *= vec2(u_halation * 0.5 + extra * 1.3, extra * 0.7);
   if (u_mono) return vec3(dot(energy, vec2(0.35, 0.25)));
   return energy.x * vec3(1.0, 0.16, 0.04) + energy.y * vec3(1.0, 0.06, 0.02);
+}
+
+// Gives dark and bright areas their own colour. The two colours have no brightness, so tones stay as they are.
+vec3 toned(vec3 c) {
+  const vec3 WARM = vec3(0.38, 0.0, -1.12), COOL = vec3(-0.68, 0.10, 1.01);
+  float l = clamp(dot(c, LUMA), 0.0, 1.0);
+  vec3 dark = u_shadowTone > 0.0 ? WARM : COOL, bright = u_lightTone > 0.0 ? WARM : COOL;
+  c += 0.16 * (dark * abs(u_shadowTone) * (1.0 - l) * (1.0 - l) + bright * abs(u_lightTone) * l * l);
+  return clamp(c, 0.0, 1.0);
 }
 
 // Averages points in a circle, like a lens that is out of focus. Each point reads a smaller copy of
@@ -181,6 +191,10 @@ void main() {
     vec3 film = toLinear(c);
     c = toSrgb(film + halation(uv) * vignette * (1.0 - smoothstep(0.2, 0.9, dot(film, LUMA))));
   }
+
+  // After the film, because its dark shadows would hide them.
+  c = toned(c);
+  c = mix(c, 0.2 + 0.75 * c, u_fade); // black becomes dark grey, and white loses a little
 
   if (u_grain > 0.0) {
     // Grain has a fixed size on the photo. When one output pixel covers several grains, they average out.

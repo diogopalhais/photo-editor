@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cropSize, FULL, fitCrop, moveCrop, type Rect, resizeCrop, turnCrop, viewMatrix } from '../src/crop/geometry.ts';
+import { cropSize, FULL, fitCrop, flipCrop, moveCrop, type Rect, resizeCrop, turnCrop, viewMatrix } from '../src/crop/geometry.ts';
 
 const photo = { width: 3000, height: 2000 };
 const at = (m: number[], x: number, y: number) => [m[0]! * x + m[3]! * y + m[6]!, m[1]! * x + m[4]! * y + m[7]!];
@@ -35,6 +35,21 @@ describe('view', () => {
     const crop = { x: 0.1, y: 0.2, w: 0.3, h: 0.4 };
     const before = at(viewMatrix(photo, { turns: 0, angle: 0, crop }), 0, 0);
     close(at(viewMatrix(photo, { turns: 1, angle: 0, crop: turnCrop(crop) }), 1, 0), before);
+  });
+});
+
+describe('flip', () => {
+  const crop = { x: 0.1, y: 0.2, w: 0.3, h: 0.4 };
+  it('shows the exact mirror image, also when the photo is turned, straightened and cropped', () => {
+    for (let turns = 0; turns < 4; turns++) {
+      const before = viewMatrix(photo, { turns, angle: 7, crop });
+      const after = viewMatrix(photo, { turns, angle: -7, crop: flipCrop(crop), flipped: true });
+      for (const [x, y] of [[0, 0], [0.2, 0.7], [1, 1]] as const) close(at(after, 1 - x, y), at(before, x, y));
+    }
+  });
+  it('a clockwise turn of a flipped photo takes one turn back', () => {
+    const before = at(viewMatrix(photo, { turns: 1, angle: 0, crop, flipped: true }), 0, 0);
+    close(at(viewMatrix(photo, { turns: 0, angle: 0, crop: turnCrop(crop), flipped: true }), 1, 0), before);
   });
 });
 

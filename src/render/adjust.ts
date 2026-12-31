@@ -1,13 +1,16 @@
-/** Light, colour and edge controls. They go from -100 to 100, except edge blur, which starts at 0. 0 changes nothing. */
+/** Light, colour and edge controls. They go from -100 to 100, except fade and edge blur, which start at 0. 0 changes nothing. */
 export const ADJUSTMENTS = [
   ['brightness', 'Brightness'],
   ['contrast', 'Contrast'],
   ['highlights', 'Highlights'],
   ['midtones', 'Midtones'],
   ['shadows', 'Shadows'],
+  ['fade', 'Fade'],
   ['warmth', 'Warmth'],
   ['tint', 'Tint'],
   ['saturation', 'Saturation'],
+  ['shadowTone', 'Shadow tone'],
+  ['lightTone', 'Light tone'],
   ['vignette', 'Vignette'],
   ['blur', 'Edge blur'],
 ] as const;

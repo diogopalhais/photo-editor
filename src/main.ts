@@ -1,6 +1,7 @@
 import { createCropBox } from './crop/crop-box.ts';
-import { cropSize, FULL, fitCrop, frameSize, type Geometry, turnCrop, viewMatrix } from './crop/geometry.ts';
+import { cropSize, FULL, fitCrop, flipCrop, frameSize, type Geometry, turnCrop, viewMatrix } from './crop/geometry.ts';
 import { encode, type Format } from './export/encoder.ts';
+import { History } from './history.ts';
 import { favourites, isFavourite, toggleFavourite } from './looks/favourites.ts';
 import { type Film, FILMS, filmFromFile, fullName, type Look, loadLook, mainLook, POPULAR, STYLES } from './looks/looks.ts';
 import { filmPicture } from './looks/roll.ts';
@@ -17,12 +18,13 @@ const message = $('#message');
 
 const SLIDERS = ['angle', 'strength', 'grain', 'halation', 'quality', 'side'] as const;
 type Mode = 'crop' | 'adjust' | 'look' | 'export';
-const RATIOS: Record<string, number | null> = { free: null, '1:1': 1, '4:5': 4 / 5, '3:2': 3 / 2, '16:9': 16 / 9 };
+const RATIOS: Record<string, number | null> = { free: null, '1:1': 1, '4:5': 4 / 5, '3:2': 3 / 2, '16:9': 16 / 9, '6:7': 6 / 7, '65:24': 65 / 24 };
 const SMALLEST_SIDE = 320;
 const OPENING = 'Opening the photo…';
 
 /** The edit is only settings. The photo itself never changes. */
-const UNCROPPED = { turns: 0, angle: 0, crop: FULL, ratio: 'free' };
+/** `swapped` turns the chosen shape on its side, such as 3:2 to 2:3. */
+const UNCROPPED = { turns: 0, flipped: false, angle: 0, crop: FULL, ratio: 'free', swapped: false };
 const edit = {
   ...UNCROPPED,
   adjust: { ...NEUTRAL },
@@ -76,7 +78,7 @@ function shape(): number | null {
   const ratio = RATIOS[edit.ratio];
   if (!ratio || !photo) return null;
   const { width, height } = frameSize(photo.bitmap, edit.turns);
-  return (ratio * height) / width;
+  return ((edit.swapped ? 1 / ratio : ratio) * height) / width;
 }
 
 function draw(): void {
@@ -137,14 +139,20 @@ function showControls(): void {
   $('#look-sliders').hidden = !edit.look;
   $('#crop').hidden = mode !== 'crop';
   cropBox.show(edit.crop, shape() !== null);
+  for (const button of document.querySelectorAll<HTMLElement>('[data-ratio]')) {
+    const swapped = edit.swapped && button.dataset.ratio === edit.ratio;
+    button.toggleAttribute('data-swapped', swapped);
+    if (/^\d/.test(button.textContent)) button.textContent = swapped ? edit.ratio.split(':').reverse().join(':') : button.dataset.ratio!;
+  }
+  $('#swap').toggleAttribute('data-idle', edit.ratio === 'free' || edit.ratio === '1:1');
   $('#reset').toggleAttribute(
     'data-idle',
-    !edit.turns && !edit.angle && edit.ratio === 'free' && edit.crop.w === 1 && edit.crop.h === 1,
+    !edit.turns && !edit.flipped && !edit.angle && edit.ratio === 'free' && edit.crop.w === 1 && edit.crop.h === 1,
   );
 
   for (const [id] of ADJUSTMENTS) {
     const value = edit.adjust[id];
-    showSlider(id, value, value > 0 && id !== 'blur' ? `+${value}` : String(value).replace('-', '−'));
+    showSlider(id, value, value > 0 && $<HTMLInputElement>(`#${id}`).min !== '0' ? `+${value}` : String(value).replace('-', '−'));
   }
   $('#reset-adjust').toggleAttribute('data-idle', isNeutral(edit.adjust));
 
@@ -161,12 +169,64 @@ function showControls(): void {
     showSlider(id, values[id], `${values[id]}${unit}`.replace('-', '−'));
   }
   $('#dimensions').textContent = `${output.width} × ${output.height}`;
+  const { width, height } = photo.bitmap;
+  const whole = `${width} × ${height}`;
+  const cropped = `${full.width} × ${full.height}`;
+  $('#facts').textContent = `${whole}${cropped === whole ? '' : ` → ${cropped}`} · ${shapeName(full.width / full.height)}`;
+}
+
+/** The usual name of a shape, such as 3:2, or its width for a height of 1. */
+function shapeName(ratio: number): string {
+  for (const [w, h] of [[1, 1], [5, 4], [4, 3], [3, 2], [16, 9], [7, 6], [65, 24]] as const) {
+    if (Math.abs(ratio / (w / h) - 1) < 0.005) return `${w}:${h}`;
+    if (Math.abs(ratio / (h / w) - 1) < 0.005) return `${h}:${w}`;
+  }
+  return `${ratio.toFixed(2)}:1`;
+}
+
+/** The part of the edit that undo restores. The export settings are not part of it. */
+const snapshot = () => {
+  const { format, quality, side, ...rest } = edit;
+  return { ...rest, adjust: { ...rest.adjust } };
+};
+const steps = new History<ReturnType<typeof snapshot>>((state) => JSON.stringify({ ...state, look: state.look?.id }));
+let stepTimer = 0;
+let pressed = false;
+
+/** Saves a step soon after the last change. A whole drag is one step, also when the finger rests. */
+function queueStep(): void {
+  clearTimeout(stepTimer);
+  if (!pressed) stepTimer = window.setTimeout(saveStep, 400);
+}
+
+function saveStep(): void {
+  clearTimeout(stepTimer);
+  if (photo) steps.add(snapshot());
+  showSteps();
+}
+
+function showSteps(): void {
+  $('#undo').setAttribute('aria-disabled', String(!steps.can(-1)));
+  $('#redo').setAttribute('aria-disabled', String(!steps.can(1)));
+}
+
+function step(by: -1 | 1): void {
+  if (!photo || pressed) return;
+  saveStep(); // a change that is not saved yet
+  const state = steps.move(by);
+  if (!state) return;
+  choice++; // a film that still loads must not replace this
+  Object.assign(edit, state, { adjust: { ...state.adjust } });
+  showChosen();
+  update();
+  showSteps();
 }
 
 /** Call this after every change to the edit. */
 function update(): void {
   showControls();
   redraw();
+  queueStep();
   if (mode === 'export') queueExport();
 }
 
@@ -336,6 +396,8 @@ async function open(file: File): Promise<void> {
     $('#empty').hidden = true;
     $('#editor').hidden = false;
     $('#name').textContent = next.name;
+    steps.start(snapshot());
+    showSteps();
     if (first) {
       showTabs();
       showTiles();
@@ -479,6 +541,7 @@ for (const button of document.querySelectorAll<HTMLElement>('[data-mode]'))
 for (const button of document.querySelectorAll<HTMLElement>('[data-ratio]'))
   button.addEventListener('click', () => {
     edit.ratio = button.dataset.ratio!;
+    edit.swapped = false;
     const fixed = shape();
     if (fixed) edit.crop = fitCrop(fixed, edit.crop);
     update();
@@ -508,8 +571,18 @@ $('#favourite').addEventListener('click', () => {
   if (tab === 'favourites') showTiles();
   else showChosen();
 });
+$('#swap').addEventListener('click', () => {
+  edit.swapped = !edit.swapped;
+  edit.crop = fitCrop(shape()!, edit.crop);
+  update();
+});
+$('#flip').addEventListener('click', () => {
+  // The result is the exact mirror image of what was on screen.
+  Object.assign(edit, { flipped: !edit.flipped, angle: -edit.angle || 0, crop: flipCrop(edit.crop) });
+  update();
+});
 $('#rotate').addEventListener('click', () => {
-  edit.turns = (edit.turns + 1) % 4;
+  edit.turns = (edit.turns + (edit.flipped ? 3 : 1)) % 4; // the turns come before the flip
   edit.crop = turnCrop(edit.crop);
   const fixed = shape();
   if (fixed) edit.crop = fitCrop(fixed, edit.crop);
@@ -557,6 +630,42 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.
 canvas.addEventListener('contextmenu', (event) => {
   if (comparing) event.preventDefault(); // a long press on a phone
 });
+
+// Undo, redo and the keyboard.
+$('#undo').addEventListener('click', () => step(-1));
+$('#redo').addEventListener('click', () => step(1));
+addEventListener('pointerdown', () => { pressed = true; }, true);
+for (const type of ['pointerup', 'pointercancel'])
+  addEventListener(type, () => {
+    pressed = false;
+    if (photo) queueStep();
+  }, true);
+
+const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+$('#keys').textContent = `C A L E tools · R rotate · F flip · hold B original · ${mac ? '⌘Z' : 'Ctrl+Z'} undo`;
+const clicks = (selector: string) => () => $(selector).click();
+const KEYS: Record<string, () => void> = {
+  c: clicks('[data-mode="crop"]'),
+  a: clicks('[data-mode="adjust"]'),
+  l: clicks('[data-mode="look"]'),
+  e: clicks('[data-mode="export"]'),
+  r: clicks('#rotate'),
+  f: clicks('#flip'),
+  b: () => setCompare(true),
+};
+addEventListener('keydown', (event) => {
+  if (!photo || event.altKey) return;
+  const key = event.key.toLowerCase();
+  if (event.metaKey || event.ctrlKey) {
+    if (key !== 'z' && !(key === 'y' && event.ctrlKey)) return;
+    event.preventDefault();
+    step(key === 'y' || event.shiftKey ? 1 : -1);
+  } else if (!event.repeat) KEYS[key]?.();
+});
+addEventListener('keyup', (event) => {
+  if (event.key.toLowerCase() === 'b') setCompare(false);
+});
+addEventListener('blur', () => setCompare(false));
 
 $('#save').addEventListener('click', () => void save());
 new ResizeObserver(redraw).observe(stage);

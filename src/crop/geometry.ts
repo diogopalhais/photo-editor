@@ -1,6 +1,6 @@
 /**
  * Crop geometry. The "frame" is the photo after 90-degree turns. Straightening rotates the photo inside the frame
- * and enlarges it just enough to leave no empty corners, so every crop inside the frame is valid.
+ * (and the mirror image, when it is flipped) and enlarges it just enough to leave no empty corners, so every crop inside the frame is valid.
  */
 export interface Rect {
   x: number;
@@ -12,6 +12,8 @@ export interface Rect {
 export interface Geometry {
   /** Clockwise quarter turns, 0 to 3. */
   turns: number;
+  /** Mirrored left to right, after the turns. */
+  flipped?: boolean;
   /** Straighten angle in degrees, clockwise. */
   angle: number;
   /** Crop inside the frame, from 0 to 1. */
@@ -52,7 +54,7 @@ export function cropSize(photo: Size, { turns, angle, crop }: Geometry): Size {
 }
 
 /** Column-major matrix from a position in the output (0 to 1) to a position in the photo (0 to 1). */
-export function viewMatrix(photo: Size, { turns, angle, crop }: Geometry): number[] {
+export function viewMatrix(photo: Size, { turns, flipped, angle, crop }: Geometry): number[] {
   const frame = frameSize(photo, turns);
   const k = 1 / zoom(frame, angle);
   const a = (-angle * Math.PI) / 180;
@@ -63,6 +65,7 @@ export function viewMatrix(photo: Size, { turns, angle, crop }: Geometry): numbe
     const y = (crop.y + py * crop.h - 0.5) * frame.height;
     let u = x * cos - y * sin;
     let v = x * sin + y * cos;
+    if (flipped) u = -u;
     for (let i = 0; i < turns % 4; i++) [u, v] = [v, -u];
     return [u / photo.width + 0.5, v / photo.height + 0.5];
   };
@@ -104,3 +107,6 @@ export function resizeCrop(crop: Rect, handle: Handle, dx: number, dy: number, s
 
 /** Where the crop goes when the photo turns 90 degrees clockwise. */
 export const turnCrop = ({ x, y, w, h }: Rect): Rect => ({ x: 1 - y - h, y: x, w: h, h: w });
+
+/** Where the crop goes when the photo is mirrored left to right. */
+export const flipCrop = (crop: Rect): Rect => ({ ...crop, x: 1 - crop.x - crop.w });

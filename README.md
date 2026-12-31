@@ -12,12 +12,21 @@ Crop a photo, give it a film look and make the file smaller. It runs in your bro
 
 Drop, paste or choose a photo, then use the four tools in any order:
 
-- **Crop:** free or fixed shapes, rotate and straighten.
-- **Adjust:** brightness, contrast, highlights, midtones, shadows, warmth, tint, saturation, vignette and edge blur. Double-click a slider to reset it.
+- **Crop:** free or fixed shapes, including 6:7 and XPan, on either side. Rotate, flip and straighten.
+- **Adjust:** brightness, contrast, highlights, midtones, shadows, fade, warmth, tint, saturation, cool or warm tones for dark and bright areas, vignette and edge blur. Double-click a slider to reset it.
 - **Look:** 119 films in 301 versions, grouped by style. Set the strength, grain and halation, save favourites, or add your own `.cube` file.
 - **Export:** JPEG or WebP. You see the real file size before you save.
 
-Hold **Compare**, or the photo itself, to see the original.
+Hold **Compare**, or the photo itself, to see the original. **Undo** and **Redo** cover every change to the photo.
+
+On a computer, you can use the keyboard:
+
+| Key | Action |
+| --- | --- |
+| C, A, L, E | Crop, Adjust, Look, Export |
+| R, F | Rotate, flip |
+| B (hold) | Show the original |
+| ⌘Z, ⇧⌘Z (Ctrl on Windows) | Undo, redo |
 
 You can install it as an app from the browser's menu, such as "Install" in Chrome or "Add to Home Screen" on an iPhone. Then it also works without a connection.
 
