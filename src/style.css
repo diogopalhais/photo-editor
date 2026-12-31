@@ -81,9 +81,15 @@ header button { color: var(--muted); }
 #name { overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
 #facts { flex: none; font-variant-numeric: tabular-nums; }
 #info #keys { display: none; }
+/* The button looks small, but its hit area is 44px high. */
+#zoom { position: relative; flex: none; min-width: 48px; min-height: 24px; padding: 0 8px; border-radius: 7px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); background: var(--raised); }
+#zoom::after { content: ''; position: absolute; inset: -10px -4px; }
+#zoom[data-idle] { visibility: hidden; }
 #stage { grid-area: stage; min-height: 0; margin: 4px 16px 0; display: grid; place-items: center; }
 #frame { position: relative; }
-#canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 1px solid var(--hairline); outline-offset: -1px; }
+#canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 1px solid var(--hairline); outline-offset: -1px; }
+#canvas[data-zoomed] { cursor: grab; }
+#canvas[data-zoomed]:active { cursor: grabbing; }
 #original { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 9px; font-size: 13px; background: rgb(18 18 17 / 0.8); pointer-events: none; }
 
 #crop, .crop-clip { position: absolute; inset: 0; }
@@ -290,8 +296,8 @@ h2 { display: none; font-size: 13px; font-weight: 500; color: var(--text); }
 }
 
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
-  #info { justify-content: space-between; }
-  #info #keys { flex: none; display: flex; }
+  #info { justify-content: flex-start; }
+  #info #keys { flex: none; display: flex; margin-left: auto; }
 }
 
 #message {

@@ -10,6 +10,7 @@ import { workOffline } from './pwa/offline.ts';
 import { ADJUSTMENTS, type Adjustment, isNeutral, NEUTRAL } from './render/adjust.ts';
 import { type Develop, Renderer } from './render/renderer.ts';
 import { easySlider } from './slider.ts';
+import { type Point, part, photoGestures, visible } from './zoom.ts';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const canvas = $<HTMLCanvasElement>('#canvas');
@@ -47,6 +48,9 @@ let mode: Mode = 'look';
 let photo: Photo | null = null;
 let renderer: Renderer | null = null;
 let comparing = false;
+/** 1 shows the whole photo. `centre` is the position in the photo (0 to 1) that is in the middle of the stage. */
+let zoom = 1;
+let centre: Point = { x: 0.5, y: 0.5 };
 let frame = 0;
 let messageTimer = 0;
 let opening = 0;
@@ -90,19 +94,69 @@ function draw(): void {
   const { width, height } = cropSize(photo.bitmap, geometry);
   const box = stage.getBoundingClientRect();
   const k = Math.min(box.width / width, box.height / height);
-  const w = Math.max(1, Math.floor(width * k));
-  const h = Math.max(1, Math.floor(height * k));
+  const { width: w, height: h, area } = visible(box, { width: width * k * zoom, height: height * k * zoom }, centre);
+  centre = { x: area.x + area.w / 2, y: area.y + area.h / 2 };
   const holder = $('#frame');
   holder.style.width = `${w}px`;
   holder.style.height = `${h}px`;
+  const percent = Math.round(100 * k * zoom * devicePixelRatio);
+  // At 100%, start on a whole pixel, so that the photo is not softened.
+  if (percent === 100) Object.assign(area, { x: Math.round(area.x * width) / width, y: Math.round(area.y * height) / height });
   // Never draw more pixels than the photo has.
-  const scale = Math.min(devicePixelRatio, Math.max(1, width / w));
-  const settings = comparing ? { ...develop(null, geometry), adjust: NEUTRAL } : { ...develop(edit.look, geometry), frame: cropArea };
+  const viewWidth = width * area.w;
+  const scale = Math.min(devicePixelRatio, Math.max(1, viewWidth / w));
+  const shown = part(geometry.crop, area);
+  const settings = {
+    ...develop(comparing ? null : edit.look, { ...geometry, crop: shown.crop }),
+    ...(comparing && { adjust: NEUTRAL }),
+    frame: mode === 'crop' ? cropArea : shown.frame,
+    viewWidth,
+  };
+  canvas.toggleAttribute('data-zoomed', zoom > 1);
+  const button = $('#zoom');
+  button.toggleAttribute('data-idle', mode === 'crop');
+  button.textContent = `${percent}%`;
+  button.setAttribute('aria-label', `Zoom ${percent}%. ${zoom > 1 ? 'Show the whole photo' : 'Zoom in'}`);
   renderer.draw(settings, Math.round(w * scale), Math.round(h * scale));
 }
 
 function redraw(): void {
   frame ||= requestAnimationFrame(draw);
+}
+
+/** Size of the whole photo on the stage, and the zoom that shows one photo pixel on one screen pixel. */
+function fitted() {
+  const { width, height } = cropSize(photo!.bitmap, edit);
+  const box = stage.getBoundingClientRect();
+  const k = Math.min(box.width / width, box.height / height);
+  return { box, w: width * k, h: height * k, real: 1 / (k * devicePixelRatio) };
+}
+
+/** Zooms, and keeps the point of the photo at `at` (a position on the page) in its place. */
+function setZoom(next: number, at?: Point): void {
+  if (!photo || mode === 'crop') return;
+  const { box, w, h, real } = fitted();
+  const to = Math.min(Math.max(4, 4 * real), Math.max(1, next));
+  const x = at ? at.x - box.x - box.width / 2 : 0;
+  const y = at ? at.y - box.y - box.height / 2 : 0;
+  const move = 1 / zoom - 1 / to;
+  centre = { x: centre.x + (x / w) * move, y: centre.y + (y / h) * move };
+  zoom = to;
+  redraw();
+}
+
+function pan(dx: number, dy: number): void {
+  if (!photo || zoom === 1) return;
+  const { w, h } = fitted();
+  centre = { x: centre.x - dx / (w * zoom), y: centre.y - dy / (h * zoom) };
+  redraw();
+}
+
+/** Changes between the whole photo and 100%. A photo that is already near 100% is shown at twice its size. */
+function toggleZoom(at?: Point): void {
+  if (!photo) return;
+  const { real } = fitted();
+  setZoom(zoom > 1 ? 1 : real > 1.1 ? real : 2, at);
 }
 
 /** Size of the exported photo. */
@@ -396,6 +450,7 @@ async function open(file: File): Promise<void> {
     $('#empty').hidden = true;
     $('#editor').hidden = false;
     $('#name').textContent = next.name;
+    zoom = 1;
     steps.start(snapshot());
     showSteps();
     if (first) {
@@ -535,6 +590,7 @@ addEventListener('paste', (event) => take(event.clipboardData?.files[0]));
 for (const button of document.querySelectorAll<HTMLElement>('[data-mode]'))
   button.addEventListener('click', () => {
     mode = button.dataset.mode as Mode;
+    if (mode === 'crop') zoom = 1;
     update();
     showFades();
   });
@@ -621,12 +677,14 @@ compare.addEventListener('keydown', (event) => {
 });
 compare.addEventListener('contextmenu', (event) => event.preventDefault());
 // Holding the photo does the same as the button. In the Crop tool, the crop box covers the photo and gets the events.
-canvas.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.button !== 0) return;
-  canvas.setPointerCapture(event.pointerId);
-  setCompare(true);
+photoGestures(canvas, {
+  zoomed: () => zoom > 1,
+  hold: setCompare,
+  toggle: toggleZoom,
+  pan,
+  scale: (by, at) => setZoom(zoom * by, at),
 });
-for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, () => setCompare(false));
+$('#zoom').addEventListener('click', () => toggleZoom());
 canvas.addEventListener('contextmenu', (event) => {
   if (comparing) event.preventDefault(); // a long press on a phone
 });
@@ -642,7 +700,7 @@ for (const type of ['pointerup', 'pointercancel'])
   }, true);
 
 const mac = /Mac|iPhone|iPad/.test(navigator.platform);
-$('#keys').textContent = `C A L E tools · R rotate · F flip · hold B original · ${mac ? '⌘Z' : 'Ctrl+Z'} undo`;
+$('#keys').textContent = `C A L E tools · R rotate · F flip · Z zoom · hold B original · ${mac ? '⌘Z' : 'Ctrl+Z'} undo`;
 const clicks = (selector: string) => () => $(selector).click();
 const KEYS: Record<string, () => void> = {
   c: clicks('[data-mode="crop"]'),
@@ -652,9 +710,19 @@ const KEYS: Record<string, () => void> = {
   r: clicks('#rotate'),
   f: clicks('#flip'),
   b: () => setCompare(true),
+  z: () => toggleZoom(),
 };
+const ARROWS: Record<string, [number, number]> = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] };
 addEventListener('keydown', (event) => {
   if (!photo || event.altKey) return;
+  const arrow = ARROWS[event.key];
+  if (arrow) {
+    // A slider uses the arrow keys itself.
+    if (zoom === 1 || event.target instanceof HTMLInputElement) return;
+    event.preventDefault();
+    pan(...arrow);
+    return;
+  }
   const key = event.key.toLowerCase();
   if (event.metaKey || event.ctrlKey) {
     if (key !== 'z' && !(key === 'y' && event.ctrlKey)) return;
