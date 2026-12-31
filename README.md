@@ -19,12 +19,16 @@ Drop, paste or choose a photo, then use the four tools in any order:
 
 Hold **Compare**, or the photo itself, to see the original. **Undo** and **Redo** cover every change to the photo.
 
+Double-tap the photo, or select the percentage below it, to see it at 100% and check the grain. You can also pinch to zoom, and drag to move.
+
 On a computer, you can use the keyboard:
 
 | Key | Action |
 | --- | --- |
 | C, A, L, E | Crop, Adjust, Look, Export |
 | R, F | Rotate, flip |
+| Z | 100% or the whole photo |
+| Arrow keys | Move a zoomed photo |
 | B (hold) | Show the original |
 | ⌘Z, ⇧⌘Z (Ctrl on Windows) | Undo, redo |
 
