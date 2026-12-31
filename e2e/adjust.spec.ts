@@ -25,7 +25,7 @@ test('each tone control moves its own range, and tones never change order', asyn
     for (let x = 1; x < 256; x++) expect(row[x]![1]!, JSON.stringify(adjust)).toBeGreaterThanOrEqual(row[x - 1]![1]! - 1);
     return [dark, middle, bright].map((x) => row[x]![1]! - x) as [number, number, number];
   };
-  for (const id of ['brightness', 'contrast', 'highlights', 'midtones', 'shadows']) for (const v of [-100, 100]) await shift({ [id]: v });
+  for (const id of ['brightness', 'contrast', 'highlights', 'midtones', 'shadows', 'fade', 'shadowTone', 'lightTone']) for (const v of [-100, 100]) await shift({ [id]: v });
 
   expect((await shift({ brightness: 50 })).every((d) => d > 10)).toBe(true);
   const shadows = await shift({ shadows: 100 });
@@ -47,6 +47,21 @@ test('warmth and tint change colour but keep brightness', async ({ page }) => {
   expect(Math.abs(g! - 128)).toBeLessThan(12);
   const tint = (await ramp(page, { tint: 60 }))[128]!;
   expect(tint[0]! - tint[1]!).toBeGreaterThan(8);
+});
+
+test('fade lifts black, and toning colours only its own range', async ({ page }) => {
+  await page.goto('/');
+  const faded = await ramp(page, { fade: 100 });
+  expect(faded[0]![1]).toBeGreaterThan(45);
+  expect(faded[255]![1]).toBeLessThan(250);
+  const blueness = ([r, , b]: number[]) => b! - r!;
+  const cool = await ramp(page, { shadowTone: -100 });
+  expect(blueness(cool[50]!)).toBeGreaterThan(30);
+  expect(Math.abs(blueness(cool[230]!))).toBeLessThan(5);
+  const warm = await ramp(page, { lightTone: 100 });
+  expect(blueness(warm[205]!)).toBeLessThan(-25);
+  expect(Math.abs(blueness(warm[25]!))).toBeLessThan(5);
+  for (const row of [cool, warm]) expect(Math.abs(row[128]![0]! * 0.2126 + row[128]![1]! * 0.7152 + row[128]![2]! * 0.0722 - 128)).toBeLessThan(3);
 });
 
 test('halation gets much stronger and wider above 40', async ({ page }) => {
